@@ -3,6 +3,7 @@ package ro.smakeru.cgmglance.wear
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -90,6 +91,8 @@ private fun GlucoseScreen(
         modifier =
             Modifier
                 .fillMaxSize()
+                // Wear requires true black in every state, including first launch without data.
+                .background(Color.Black)
                 .padding(horizontal = 16.dp)
                 .semantics { contentDescription = texts.describe(display) },
         verticalArrangement = Arrangement.Center,

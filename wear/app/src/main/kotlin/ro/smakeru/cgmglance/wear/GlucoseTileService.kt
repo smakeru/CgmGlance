@@ -105,12 +105,25 @@ class GlucoseTileService : TileService() {
         // from about 1.2 to 1.5 inches and a fixed size clips on the small ones.
         val valueSize = (device.screenWidthDp * VALUE_SIZE_RATIO).toFloat()
 
-        return LayoutElementBuilders.Column
+        return LayoutElementBuilders.Box
             .Builder()
+            .setWidth(
+                androidx.wear.protolayout.DimensionBuilders
+                    .expand(),
+            ).setHeight(
+                androidx.wear.protolayout.DimensionBuilders
+                    .expand(),
+            ).setHorizontalAlignment(LayoutElementBuilders.HORIZONTAL_ALIGN_CENTER)
+            .setVerticalAlignment(LayoutElementBuilders.VERTICAL_ALIGN_CENTER)
             .setModifiers(
                 ModifiersBuilders.Modifiers
                     .Builder()
-                    .setSemantics(
+                    .setBackground(
+                        ModifiersBuilders.Background
+                            .Builder()
+                            .setColor(argb(android.graphics.Color.BLACK))
+                            .build(),
+                    ).setSemantics(
                         ModifiersBuilders.Semantics
                             .Builder()
                             .setContentDescription(texts.describe(display))
@@ -133,21 +146,25 @@ class GlucoseTileService : TileService() {
                             ).build(),
                     ).build(),
             ).addContent(
-                text(
-                    listOf(display.value, display.arrow).filter { it.isNotEmpty() }.joinToString(" "),
-                    valueSize,
-                    colorFor(display),
-                ),
-            ).addContent(
-                text(
-                    if (display.deltaFormatted != null) {
-                        "${display.deltaFormatted} ${display.unitLabel}"
-                    } else {
-                        display.unitLabel
-                    },
-                    SECONDARY_SIZE_SP,
-                    GlucoseRangePalette.MUTED,
-                ),
+                LayoutElementBuilders.Column
+                    .Builder()
+                    .addContent(
+                        text(
+                            listOf(display.value, display.arrow).filter { it.isNotEmpty() }.joinToString(" "),
+                            valueSize,
+                            colorFor(display),
+                        ),
+                    ).addContent(
+                        text(
+                            if (display.deltaFormatted != null) {
+                                "${display.deltaFormatted} ${display.unitLabel}"
+                            } else {
+                                display.unitLabel
+                            },
+                            SECONDARY_SIZE_SP,
+                            GlucoseRangePalette.MUTED,
+                        ),
+                    ).build(),
             ).build()
     }
 
