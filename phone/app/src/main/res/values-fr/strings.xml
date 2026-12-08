@@ -78,6 +78,14 @@
     <string name="settings_language_title">Langue</string>
     <string name="settings_language_subtitle">S’applique à cette application, à ses widgets et à ses notifications. La montre suit la langue de la montre.</string>
     <string name="settings_language_system">Langue du système</string>
+
+    <string name="settings_capture_title">Aider à ajouter un nouveau capteur</string>
+    <string name="settings_capture_subtitle">Réservé aux testeurs. Enregistre la façon dont l\'app Ottai affiche votre glycémie (sa notification et les données qu\'elle diffuse), afin d\'en ajouter la prise en charge. Rien ne quitte ce téléphone sauf si vous le partagez vous-même. La capture contient vos valeurs de glycémie.</string>
+    <string name="settings_capture_enabled">Capturer les données Ottai</string>
+    <string name="settings_capture_count">Enregistrements capturés : %1$d</string>
+    <string name="action_capture_share">Partager la capture</string>
+    <string name="action_capture_clear">Supprimer la capture</string>
+    <string name="capture_share_subject">Capture capteur CGM Glance</string>
     <string name="settings_invalid">« Très bas » doit être inférieur à « Bas », « Bas » à « Élevé » et « Élevé » à « Très élevé ». Les quatre doivent être des valeurs qu’un capteur peut indiquer.</string>
     <string name="action_save">Enregistrer</string>
     <string name="action_back">Retour</string>

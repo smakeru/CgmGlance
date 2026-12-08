@@ -74,6 +74,14 @@
     <string name="settings_language_title">Sprache</string>
     <string name="settings_language_subtitle">Gilt für diese App, ihre Widgets und ihre Benachrichtigungen. Die Uhr folgt der Sprache der Uhr.</string>
     <string name="settings_language_system">Systemsprache</string>
+
+    <string name="settings_capture_title">Hilf mit, einen neuen Sensor hinzuzufügen</string>
+    <string name="settings_capture_subtitle">Nur für Tester. Zeichnet auf, wie die Ottai-App deinen Glukosewert anzeigt (ihre Benachrichtigung und gesendete Daten), damit Unterstützung dafür entwickelt werden kann. Nichts verlässt dieses Telefon, außer du teilst es selbst. Die Aufzeichnung enthält deine Glukosewerte.</string>
+    <string name="settings_capture_enabled">Ottai-Daten aufzeichnen</string>
+    <string name="settings_capture_count">Aufgezeichnete Einträge: %1$d</string>
+    <string name="action_capture_share">Aufzeichnung teilen</string>
+    <string name="action_capture_clear">Aufzeichnung löschen</string>
+    <string name="capture_share_subject">CGM Glance Sensor-Aufzeichnung</string>
     <string name="settings_invalid">„Sehr niedrig“ muss unter „Niedrig“ liegen, „Niedrig“ unter „Hoch“ und „Hoch“ unter „Sehr hoch“. Alle vier müssen Werte sein, die ein Sensor melden kann.</string>
     <string name="action_save">Speichern</string>
     <string name="action_back">Zurück</string>

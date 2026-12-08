@@ -30,7 +30,9 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -42,6 +44,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
 import ro.smakeru.cgmglance.domain.glucose.GlucoseUnit
 import ro.smakeru.cgmglance.domain.glucose.RangeThresholds
 
@@ -61,6 +64,7 @@ fun SettingsScreen(
     initialDeltaInterval: Int,
     currentLanguage: AppLanguage,
     onSelectLanguage: (AppLanguage) -> Unit,
+    capture: CaptureControls,
     onSave: (RangeThresholds, GlucoseUnit, HealthExportSettings, GlucoseSource, Int) -> Unit,
     onBack: () -> Unit,
 ) {
@@ -281,6 +285,73 @@ fun SettingsScreen(
         Spacer(Modifier.height(12.dp))
         LanguagePicker(current = currentLanguage, onSelect = onSelectLanguage)
         Spacer(Modifier.height(12.dp))
+
+        Spacer(Modifier.height(16.dp))
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        Spacer(Modifier.height(20.dp))
+        CaptureSection(capture)
+        Spacer(Modifier.height(12.dp))
+    }
+}
+
+/** What the settings screen needs from [SensorCapture], as plain callbacks. */
+class CaptureControls(
+    val initiallyEnabled: Boolean,
+    val count: () -> Int,
+    val onToggle: (Boolean) -> Unit,
+    val onShare: () -> Unit,
+    val onClear: () -> Unit,
+)
+
+/**
+ * For testers of a sensor this app cannot read yet. Applied on tap, like the language, because
+ * it is not part of what Save stores and a tester should not lose it to a forgotten Save.
+ */
+@Composable
+private fun CaptureSection(controls: CaptureControls) {
+    var enabled by remember { mutableStateOf(controls.initiallyEnabled) }
+    var count by remember { mutableIntStateOf(controls.count()) }
+
+    // The vendor app posts on its own schedule; keep the number honest while the screen is open.
+    LaunchedEffect(enabled) {
+        while (true) {
+            count = controls.count()
+            delay(2_000)
+        }
+    }
+
+    Text(stringResource(R.string.settings_capture_title), style = MaterialTheme.typography.titleMedium)
+    Spacer(Modifier.height(4.dp))
+    Text(stringResource(R.string.settings_capture_subtitle), style = MaterialTheme.typography.bodySmall)
+    Spacer(Modifier.height(8.dp))
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Checkbox(
+            checked = enabled,
+            onCheckedChange = {
+                enabled = it
+                controls.onToggle(it)
+            },
+        )
+        Spacer(Modifier.width(4.dp))
+        Text(stringResource(R.string.settings_capture_enabled))
+    }
+    Text(
+        stringResource(R.string.settings_capture_count, count),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    Spacer(Modifier.height(8.dp))
+    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Button(onClick = controls.onShare, enabled = count > 0) {
+            Text(stringResource(R.string.action_capture_share))
+        }
+        TextButton(
+            onClick = {
+                controls.onClear()
+                count = controls.count()
+            },
+            enabled = count > 0,
+        ) { Text(stringResource(R.string.action_capture_clear)) }
     }
 }
 

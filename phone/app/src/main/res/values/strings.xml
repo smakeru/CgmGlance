@@ -79,6 +79,15 @@
     <string name="settings_language_title">Language</string>
     <string name="settings_language_subtitle">Applies to this app, its widgets and its notifications. The watch follows the watch\'s own language.</string>
     <string name="settings_language_system">System default</string>
+
+    <!-- Sensor capture: for testers of a CGM this app cannot read yet. -->
+    <string name="settings_capture_title">Help add a new sensor</string>
+    <string name="settings_capture_subtitle">For testers only. Records how the Ottai app shows your glucose (its notification and any data it broadcasts), so support for it can be built. Nothing leaves this phone unless you share it yourself. The capture contains your glucose readings.</string>
+    <string name="settings_capture_enabled">Capture Ottai data</string>
+    <string name="settings_capture_count">Records captured: %1$d</string>
+    <string name="action_capture_share">Share capture</string>
+    <string name="action_capture_clear">Delete capture</string>
+    <string name="capture_share_subject">CGM Glance sensor capture</string>
     <string name="settings_invalid">Urgent low must be below low, low below high, and high below very high. All four must be values a sensor can report.</string>
     <string name="action_save">Save</string>
     <string name="action_back">Back</string>

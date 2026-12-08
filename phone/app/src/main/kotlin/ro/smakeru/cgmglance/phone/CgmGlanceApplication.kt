@@ -10,6 +10,7 @@ import ro.smakeru.cgmglance.domain.time.Clock
 import ro.smakeru.cgmglance.provider.dexcom.DexcomParseFailure
 import ro.smakeru.cgmglance.provider.dexcom.DexcomProviderBus
 import ro.smakeru.cgmglance.provider.dexcom.DexcomReadingSink
+import ro.smakeru.cgmglance.provider.linx.LinxNotificationListenerService
 import ro.smakeru.cgmglance.provider.linx.LinxParseFailure
 import ro.smakeru.cgmglance.provider.linx.LinxProviderBus
 import ro.smakeru.cgmglance.provider.linx.LinxReadingSink
@@ -31,6 +32,10 @@ class CgmGlanceApplication : Application() {
         private set
 
     private lateinit var watchdog: SilenceWatchdog
+
+    /** Opt-in recorder for sensors this app cannot read yet. Never feeds readings. */
+    lateinit var capture: SensorCapture
+        private set
 
     lateinit var preferences: PhonePreferencesStore
         private set
@@ -73,6 +78,7 @@ class CgmGlanceApplication : Application() {
         statusSource = PhoneStatusSource(this, sources, clock, healthExporter)
         notifier = AppStateNotifier(this).apply { ensureChannel() }
         watchdog = SilenceWatchdog(this)
+        capture = SensorCapture(this).apply { setEnabled(preferences.loadCaptureEnabled()) }
 
         // A reboot into a broken state must still report silence.
         watchdog.arm()
@@ -112,6 +118,16 @@ class CgmGlanceApplication : Application() {
     fun onLanguageChanged() {
         notifier.ensureChannel()
         GlucoseWidgetProvider.refresh(this)
+    }
+
+    /**
+     * Applied on tap, outside Save, like the language. Turning it on also records what is already
+     * on screen, so the tester need not wait for the vendor app's next update.
+     */
+    fun setCaptureEnabled(enabled: Boolean) {
+        preferences.saveCaptureEnabled(enabled)
+        capture.setEnabled(enabled)
+        if (enabled) LinxNotificationListenerService.replayActive()
     }
 
     /** Read-only view for home-screen widgets; inspecting Dexcom never selects it for the watch. */

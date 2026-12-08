@@ -79,6 +79,14 @@
     <string name="settings_language_title">Limbă</string>
     <string name="settings_language_subtitle">Se aplică aplicației, widgeturilor și notificărilor ei. Ceasul folosește limba setată pe ceas.</string>
     <string name="settings_language_system">Limba telefonului</string>
+
+    <string name="settings_capture_title">Ajută la adăugarea unui senzor nou</string>
+    <string name="settings_capture_subtitle">Doar pentru testeri. Înregistrează cum își afișează aplicația Ottai glicemia (notificarea și datele pe care le transmite), ca să se poată adăuga suport pentru ea. Nimic nu pleacă de pe telefon decât dacă îl trimiți tu. Captura conține valorile tale de glicemie.</string>
+    <string name="settings_capture_enabled">Capturează datele Ottai</string>
+    <string name="settings_capture_count">Înregistrări capturate: %1$d</string>
+    <string name="action_capture_share">Trimite captura</string>
+    <string name="action_capture_clear">Șterge captura</string>
+    <string name="capture_share_subject">Captură senzor CGM Glance</string>
     <string name="settings_invalid">Scăzut urgent trebuie să fie sub scăzut, scăzut sub ridicat, iar ridicat sub foarte ridicat. Toate patru trebuie să fie valori pe care un senzor le poate raporta.</string>
     <string name="action_save">Salvează</string>
     <string name="action_back">Înapoi</string>

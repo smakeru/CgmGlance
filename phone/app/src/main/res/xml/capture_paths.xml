@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only the exported capture file is shareable; the live capture log in filesDir is not. -->
+<paths>
+    <cache-path name="capture" path="capture/" />
+</paths>

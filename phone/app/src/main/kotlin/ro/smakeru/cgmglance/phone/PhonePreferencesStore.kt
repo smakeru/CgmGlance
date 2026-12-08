@@ -119,8 +119,16 @@ class PhonePreferencesStore(
         prefs.edit().putInt(KEY_DELTA_INTERVAL_MINUTES, valid).commit()
     }
 
+    /** Off unless the user turns it on; see [SensorCapture]. */
+    fun loadCaptureEnabled(): Boolean = prefs.getBoolean(KEY_CAPTURE_ENABLED, false)
+
+    fun saveCaptureEnabled(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_CAPTURE_ENABLED, enabled).commit()
+    }
+
     private companion object {
         const val FILE_NAME = "cgm_glance_prefs"
+        const val KEY_CAPTURE_ENABLED = "sensorCaptureEnabled"
         const val KEY_DELTA_INTERVAL_MINUTES = "deltaIntervalMinutes"
         const val KEY_LAST_HEALTH_WRITE = "lastHealthWriteMillis"
         const val KEY_HEALTH_ENABLED = "healthExportEnabled"

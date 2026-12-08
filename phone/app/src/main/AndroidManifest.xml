@@ -34,6 +34,8 @@
         <package android:name="com.microtech.aidexx.mgdl" />
         <package android:name="com.microtech.aidexx" />
         <package android:name="com.dexcom.d1plus" />
+        <!-- Sensor capture: its version in the header, and its resources to read custom layouts. -->
+        <package android:name="com.ottai.seas" />
     </queries>
 
     <application
@@ -123,6 +125,17 @@
                 <action android:name="android.service.notification.NotificationListenerService" />
             </intent-filter>
         </service>
+
+        <!-- Hands the sensor capture file to the share sheet, and nothing else. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.capture"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/capture_paths" />
+        </provider>
 
         <!-- Fires when readings have been silent for longer than a working system ever is. -->
         <receiver

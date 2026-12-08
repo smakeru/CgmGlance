@@ -50,6 +50,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.core.content.FileProvider
 import androidx.health.connect.client.PermissionController
 import com.google.android.gms.wearable.CapabilityClient
 import com.google.android.gms.wearable.Wearable
@@ -100,6 +101,14 @@ class MainActivity : ComponentActivity() {
                                 // From Android 13 the system recreates the activity itself.
                                 if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) recreate()
                             },
+                            capture =
+                                CaptureControls(
+                                    initiallyEnabled = app.preferences.loadCaptureEnabled(),
+                                    count = { app.capture.count() },
+                                    onToggle = { app.setCaptureEnabled(it) },
+                                    onShare = { shareCapture(app.capture) },
+                                    onClear = { app.capture.clear() },
+                                ),
                             onSave = { thresholds, unit, healthExport, glucoseSource, deltaInterval ->
                                 app.updatePreferences(thresholds, unit, healthExport, glucoseSource, deltaInterval)
                                 showSettings = false
@@ -130,6 +139,20 @@ class MainActivity : ComponentActivity() {
 
     private fun openNotificationAccessSettings() {
         startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
+    }
+
+    /** Through the share sheet only: the tester chooses where their readings go. */
+    private fun shareCapture(capture: SensorCapture) {
+        val file = capture.exportFile()
+        val uri = FileProvider.getUriForFile(this, "$packageName.capture", file)
+        val send =
+            Intent(Intent.ACTION_SEND).apply {
+                type = "text/plain"
+                putExtra(Intent.EXTRA_STREAM, uri)
+                putExtra(Intent.EXTRA_SUBJECT, getString(R.string.capture_share_subject))
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+        startActivity(Intent.createChooser(send, getString(R.string.action_capture_share)))
     }
 
     private fun openPlayStoreListing() {
