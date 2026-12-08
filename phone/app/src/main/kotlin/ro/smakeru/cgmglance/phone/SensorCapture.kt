@@ -108,6 +108,7 @@ class SensorCapture(
     private fun installedVersion(pkg: String): String? =
         try {
             val info = context.packageManager.getPackageInfo(pkg, 0)
+
             @Suppress("DEPRECATION")
             val code = if (Build.VERSION.SDK_INT >= 28) info.longVersionCode else info.versionCode.toLong()
             "${info.versionName} ($code)"
@@ -310,8 +311,7 @@ class CaptureStore(
     }
 
     @Synchronized
-    fun readAll(): List<String> =
-        if (file.exists()) file.readLines().filter { it.isNotBlank() } else emptyList()
+    fun readAll(): List<String> = if (file.exists()) file.readLines().filter { it.isNotBlank() } else emptyList()
 
     /** Polled by the settings screen on the main thread, so the file is read at most once. */
     @Synchronized
