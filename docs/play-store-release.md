@@ -69,7 +69,7 @@ python scripts/publish_play.py --bump none --target both --upload alpha
   - Pista de testare internă în API: `wear:internal`
   - Pista de testare închisă `wear:alpha` nu a fost activată; scriptul o sare.
   - Pista de producție în API: `wear:production`
-  - Versiune curentă: `versionCode = 1_000_006` (`versionName = "1.2"`) pe `wear:internal` și `wear:production`.
+  - Versiune curentă: `versionCode = 1_000_007` (`versionName = "1.2"`) pe `wear:internal`, `wear:beta` și `wear:production`.
 
 ---
 
@@ -95,8 +95,12 @@ Pentru ca aplicația să nu fie blocată de restricțiile Google pentru organiza
 
 ## 6. Producție
 
-Accesul la producție a fost acordat pe **2026-11-23**, la o zi după cerere. Prima versiune —
-telefon `1.2.5 (15)`, ceas `1.2 (1000006)` — a fost trimisă în aceeași zi, la 100%.
+Accesul la producție a fost acordat pe **2026-11-23**, la o zi după cerere. Prima trimitere —
+telefon `1.2.5 (15)`, ceas `1.2 (1000006)` — a fost făcută în aceeași zi (trimiterea #18) și
+**respinsă** pentru probleme de politică Wear OS. După corecții (fundaluri negre, splash de 48 dp,
+ceas `1.2 (1000007)`), trimiterea #20 din **2026-12-03** — producție și testare deschisă, pentru
+telefon și Wear OS, plus fișa din magazin — a fost **publicată pe 2026-12-08**. Aceasta este prima
+publicare în producție; până atunci, ultima publicare fusese testarea închisă Alpha, pe 2026-11-21.
 
 ```powershell
 # Lansează în producție versiunile deja încărcate (telefon + ceas), la 100%:
@@ -109,8 +113,12 @@ Ce am învățat la prima lansare:
   Țări/regiuni*). Fără ele API-ul respinge commit-ul cu `Release in track targeting no countries`.
   Testarea deschisă și cea închisă au liste proprii; `wear:production` o moștenește pe cea de
   producție.
-- **Modificările intră la examinare.** Starea se vede doar în *Prezentare generală a publicării*,
-  nu prin API.
+- **Modificările intră la examinare.** Starea se vede doar în *Prezentare generală a publicării*
+  și în *Activitatea de trimitere*, nu prin API: `status=completed` din `--status` arată doar ce e
+  pus pe pistă, nu că a fost aprobat sau publicat. A doua examinare a durat 5 zile (3 → 8 dec).
+- **Protecția automată** (*Protecție asigurată de Play*) are activă bifa pentru programul de
+  instalare: un APK semnat de Play, dar instalat prin ADB sau din GitHub, poate redirecționa
+  utilizatorul către Magazin Play la deschidere. Certificatul corect nu scutește de această verificare.
 - **Fișa din magazin** există în `en-US` (cu imagini) și `ro` (doar text).
 - **Rapoartele de instalări** apar în bucket-ul `pubsite_prod_7918042599438566714` cu câteva zile
   întârziere; metricile de crash/ANR din Play Developer Reporting API sunt goale la volum mic.
