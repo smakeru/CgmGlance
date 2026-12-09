@@ -63,8 +63,8 @@ python scripts/publish_play.py --bump none --target both --upload alpha
   - Pista de testare internă în API: `internal`
   - Pista de testare închisă în API: `alpha`
   - Pista de producție în API: `production`
-  - Versiune curentă: `versionCode = 18` (`versionName = "1.2.5"`) pe `internal` și `production` (trimisă la examinare pe 2026-12-09); `alpha` a rămas pe `15`.
-  - Atenție: `15` și `18` au același `versionName`. La următoarea lansare cu funcții noi, crește și `versionName` (ex. `1.3.0`), ca versiunea să se poată deosebi în Play Store.
+  - Versiune curentă: `versionCode = 19` (`versionName = "1.6.0"`) pe `internal` și `production` (trimisă la examinare pe 2026-12-09, cu note de versiune); `alpha` a rămas pe `15`.
+  - `--bump` crește de acum automat și ultima cifră din `versionName`; un salt se face cu `--version-name`.
 - **Ceas Wear OS (`:wear:app` în `wear/app/build.gradle.kts`)**:
   - Are offset de `1_000_000` față de telefon pentru a nu se ciocni niciodată codurile de versiune.
   - Pista de testare internă în API: `wear:internal`
@@ -107,6 +107,12 @@ publicare în producție; până atunci, ultima publicare fusese testarea închi
 build nou (exact binarul testat). Ceasul a rămas `1.2 (1000007)`. Ottai a fost implementat fără
 senzor, din captura unui tester extern (vezi `docs/providers/ottai.md`); versiunile `16` și `17`
 au fost doar build-uri de test pe `internal`.
+
+Tot pe 2026-12-09, înainte de aprobare, `18` a fost înlocuit în producție cu `1.6.0 (19)`: același cod,
+dar cu `versionName` crescut (Ottai e un senzor nou) și cu note de versiune trimise prin API
+(`docs/release-notes/phone-1.6.0.txt`). În aceeași zi, prin API: descrierea completă din fișă
+(`en-US`, `ro`) menționează Ottai, iar câmpul *Website* indică `https://cgm-glance-play.web.app`
+în loc de GitHub.
 
 ```powershell
 # Promovează în producție doar telefonul deja testat pe internal:
