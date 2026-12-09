@@ -25,6 +25,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -50,6 +52,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.core.content.FileProvider
 import androidx.health.connect.client.PermissionController
 import com.google.android.gms.wearable.CapabilityClient
@@ -354,14 +357,24 @@ private fun QuickSettingsCard(
                     ) {
                         Box(
                             contentAlignment = Alignment.Center,
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 10.dp),
+                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 10.dp),
                         ) {
-                            Text(
+                            // Three sources share one row: a long name shrinks to fit rather
+                            // than being cut ("Dexcom ONE+" lost its "ONE+" on a 6.7" phone).
+                            BasicText(
                                 text = candidate.label,
-                                style = MaterialTheme.typography.labelLarge,
-                                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                                color = if (selected) Color.White else COLOR_BRAND_TEAL,
+                                style =
+                                    MaterialTheme.typography.labelLarge.copy(
+                                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                                        color = if (selected) Color.White else COLOR_BRAND_TEAL,
+                                        textAlign = TextAlign.Center,
+                                    ),
                                 maxLines = 1,
+                                autoSize =
+                                    TextAutoSize.StepBased(
+                                        minFontSize = 10.sp,
+                                        maxFontSize = MaterialTheme.typography.labelLarge.fontSize,
+                                    ),
                             )
                         }
                     }
