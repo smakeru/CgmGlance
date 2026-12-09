@@ -1,0 +1,10 @@
+<en-US>
+New: Ottai CGM support. Select Ottai as your source to see your glucose on your watch and home-screen widget.
+Readings that Ottai reposts after a signal loss keep their original time, so an old value is never shown as current.
+The version number on the main screen now shows exactly which build you have.
+</en-US>
+<ro>
+Nou: suport pentru senzorul Ottai. Alege Ottai ca sursă ca să vezi glicemia pe ceas și în widget.
+Citirile pe care Ottai le repostează după o pierdere de semnal își păstrează ora reală, deci o valoare veche nu apare niciodată ca actuală.
+Numărul versiunii de pe ecranul principal arată acum exact ce versiune ai.
+</ro>

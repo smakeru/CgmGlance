@@ -183,7 +183,33 @@ def api_request(
         raise RuntimeError(f"Google Play API error ({err.code}) on {method} {url}:\n{err_body}") from err
 
 
-def upload_to_play(track: str, target: str, key_file: Path) -> None:
+RELEASE_NOTES_LIMIT = 500
+
+
+def parse_release_notes(path: Path) -> list[dict]:
+    """Reads `<en-US>...</en-US>` blocks, the same format Play Console uses, into API objects.
+
+    Fails before anything is uploaded when a block is empty or over Play's 500-character limit.
+    """
+    text = path.read_text(encoding="utf-8")
+    notes = [
+        {"language": lang, "text": body.strip()}
+        for lang, body in re.findall(r"<([A-Za-z]{2,3}(?:-[A-Za-z0-9]+)?)>(.*?)</\1>", text, re.DOTALL)
+    ]
+    if not notes:
+        raise RuntimeError(f"No <lang>...</lang> blocks found in {path}")
+    for note in notes:
+        if not note["text"]:
+            raise RuntimeError(f"Empty release notes for {note['language']} in {path}")
+        if len(note["text"]) > RELEASE_NOTES_LIMIT:
+            raise RuntimeError(
+                f"Release notes for {note['language']} are {len(note['text'])} characters; "
+                f"Play allows {RELEASE_NOTES_LIMIT}"
+            )
+    return notes
+
+
+def upload_to_play(track: str, target: str, key_file: Path, release_notes: list[dict] | None = None) -> None:
     if not key_file.exists():
         raise FileNotFoundError(
             f"Service account JSON not found at: {key_file}\n"
@@ -210,6 +236,21 @@ def upload_to_play(track: str, target: str, key_file: Path) -> None:
         t["track"] for t in existing_tracks_resp.get("tracks", [])
     }
 
+    # Play accepts release notes only in languages the store listing has. Refuse before any
+    # upload rather than let the commit fail half-way, or notes silently go missing.
+    if release_notes:
+        listing_languages = {
+            listing["language"]
+            for listing in api_request("GET", f"{base_url}/edits/{edit_id}/listings", token).get("listings", [])
+        }
+        unknown = sorted({note["language"] for note in release_notes} - listing_languages)
+        if unknown:
+            api_request("DELETE", f"{base_url}/edits/{edit_id}", token)
+            raise RuntimeError(
+                f"Release notes languages {unknown} are not in the store listing {sorted(listing_languages)}"
+            )
+        print(f"==> Release notes: {', '.join(note['language'] for note in release_notes)}")
+
     # 2. Upload Phone bundle (if not already in Play library) and assign to track
     if target in ("phone", "both"):
         p_code, p_name = read_version_info(PHONE_GRADLE)
@@ -229,16 +270,14 @@ def upload_to_play(track: str, target: str, key_file: Path) -> None:
                 content_type="application/octet-stream",
             )
             uploaded_code = bundle_resp["versionCode"]
-        track_body = {
-            "track": track,
-            "releases": [
-                {
-                    "name": f"{p_name} ({uploaded_code})",
-                    "versionCodes": [str(uploaded_code)],
-                    "status": "completed",
-                }
-            ],
+        release = {
+            "name": f"{p_name} ({uploaded_code})",
+            "versionCodes": [str(uploaded_code)],
+            "status": "completed",
         }
+        if release_notes:
+            release["releaseNotes"] = release_notes
+        track_body = {"track": track, "releases": [release]}
         api_request(
             "PUT",
             f"{base_url}/edits/{edit_id}/tracks/{track}",
@@ -275,16 +314,14 @@ def upload_to_play(track: str, target: str, key_file: Path) -> None:
                 f"(available tracks: {sorted(existing_tracks)}). Skipping '{wear_track}'."
             )
         else:
-            track_body = {
-                "track": wear_track,
-                "releases": [
-                    {
-                        "name": f"{w_name} ({uploaded_code})",
-                        "versionCodes": [str(uploaded_code)],
-                        "status": "completed",
-                    }
-                ],
+            release = {
+                "name": f"{w_name} ({uploaded_code})",
+                "versionCodes": [str(uploaded_code)],
+                "status": "completed",
             }
+            if release_notes:
+                release["releaseNotes"] = release_notes
+            track_body = {"track": wear_track, "releases": [release]}
             api_request(
                 "PUT",
                 f"{base_url}/edits/{edit_id}/tracks/{wear_track}",
@@ -347,6 +384,12 @@ def main() -> None:
         help="Google Play track to upload to (sets both <track> and wear:<track>)",
     )
     parser.add_argument(
+        "--release-notes",
+        type=Path,
+        default=None,
+        help="File with <en-US>...</en-US> blocks (max 500 characters each) sent as 'What's new'",
+    )
+    parser.add_argument(
         "--status",
         action="store_true",
         help="List all active tracks and versions currently in Google Play Console",
@@ -365,6 +408,10 @@ def main() -> None:
 
     if args.version_name and args.bump == "none":
         parser.error("--version-name needs --bump phone|wear|both")
+    if args.release_notes and not args.upload:
+        parser.error("--release-notes needs --upload")
+    # Parsed before any bump or build, so a bad notes file costs nothing.
+    release_notes = parse_release_notes(args.release_notes) if args.release_notes else None
 
     if args.bump in ("phone", "both"):
         new_p = bump_version_code(PHONE_GRADLE, is_wear=False)
@@ -379,7 +426,7 @@ def main() -> None:
         build_bundles(args.target)
 
     if args.upload:
-        upload_to_play(args.upload, args.target, args.key_file)
+        upload_to_play(args.upload, args.target, args.key_file, release_notes)
 
 
 if __name__ == "__main__":
