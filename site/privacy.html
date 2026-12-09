@@ -134,7 +134,7 @@
   <div class="card">
     <p><a href="index.html" class="back-link">← Back to CGM Glance</a></p>
     <h1>Privacy Policy for CGM Glance</h1>
-    <p><strong>Effective Date:</strong> November 6, 2026<br/>
+    <p><strong>Effective Date:</strong> December 9, 2026<br/>
     <strong>Application ID:</strong> <code>ro.smakeru.cgmglance</code><br/>
     <strong>Developer:</strong> Viorel D</p>
 
@@ -144,7 +144,8 @@
 
     <h2>2. Data Processed Locally on Your Device</h2>
     <ul>
-      <li><strong>Notification Reading (<code>BIND_NOTIFICATION_LISTENER_SERVICE</code>):</strong> Reads only the ongoing notifications posted by supported CGM companion apps (<code>com.sinocare.cgm.ce</code> for SinoCare LinX and <code>com.dexcom.oneplus.*</code> for Dexcom ONE+) strictly to extract the current glucose number, trend arrow, and timestamp. Notifications from all other apps are ignored.</li>
+      <li><strong>Notification Reading (<code>BIND_NOTIFICATION_LISTENER_SERVICE</code>):</strong> Reads only the ongoing notifications posted by supported CGM companion apps (<code>com.microtech.aidexx</code> / <code>com.microtech.aidexx.mgdl</code> for SinoCare LinX, <code>com.dexcom.d1plus</code> for Dexcom ONE+ and <code>com.ottai.seas</code> for Ottai) strictly to extract the current glucose number, trend arrow, and timestamp. Notifications from all other apps are ignored.</li>
+      <li><strong>Sensor Capture (Optional, off by default):</strong> A tester can switch on "Help add a new sensor" in Settings. While on, the app records the Ottai app's notifications into a file in its private storage on the phone, so support for a sensor can be built or repaired. The file never leaves the phone automatically: it is only shared if you tap "Share capture" and choose where to send it yourself. "Delete capture" or uninstalling the app removes it.</li>
       <li><strong>Wear OS Sync:</strong> Transmits the latest glucose value locally to your paired Wear OS watch via the encrypted Google Play Services Wearable Data Layer.</li>
       <li><strong>Health Connect (Optional):</strong> If explicitly authorized by you, writes blood glucose records locally into Android Health Connect on your phone.</li>
     </ul>

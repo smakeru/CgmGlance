@@ -1,6 +1,6 @@
 # Privacy Policy for CGM Glance
 
-*Last updated: November 6, 2026*
+*Last updated: December 9, 2026*
 
 **CGM Glance** ("we", "our", or "the app") is developed by Viorel D as a companion tool to display glucose readings on your Android phone widgets and Wear OS smartwatch. We are strongly committed to user privacy, particularly concerning sensitive health information.
 
@@ -17,11 +17,16 @@
 ## 2. Information Handled by the App
 
 ### A. Blood Glucose Readings & CGM Notifications
-- **How we access it**: CGM Glance uses Android's `NotificationListenerService` permission exclusively to read glucose notifications posted locally by your selected Continuous Glucose Monitoring (CGM) app (such as LinX or Dexcom ONE+).
+- **How we access it**: CGM Glance uses Android's `NotificationListenerService` permission exclusively to read glucose notifications posted locally by your selected Continuous Glucose Monitoring (CGM) app (LinX, Dexcom ONE+ or Ottai).
 - **Purpose**: To calculate the glucose trend arrow, determine the reading's age, and display this information on your phone widget, lock screen, and Wear OS tile / complication.
 - **Scope**: Notifications from unrelated applications are strictly ignored and discarded immediately. No notification text is ever logged, shared, or transmitted off your device.
 
-### B. Health Connect Integration
+### B. Sensor Capture (optional, off by default)
+- **What it is**: A tester can switch on "Help add a new sensor" in Settings. While on, the app records the notifications of the Ottai app into a file in its private storage, so support for a sensor can be built or repaired.
+- **Sharing**: The file never leaves the phone automatically. It is only shared if you tap "Share capture" and choose a destination yourself.
+- **Deletion**: "Delete capture", or uninstalling the app, removes it.
+
+### C. Health Connect Integration
 - If you voluntarily enable the **Health Connect** feature in the app settings, CGM Glance requests write permission for the **Blood Glucose** (`BloodGlucoseRecord`) data type.
 - **Data Written**: The app writes only periodic blood glucose values to the on-device Android Health Connect storage so that other authorized apps (such as Samsung Health or Google Fit) can read them.
 - **No Read Access**: CGM Glance never reads other health, fitness, or personal records from Health Connect.
