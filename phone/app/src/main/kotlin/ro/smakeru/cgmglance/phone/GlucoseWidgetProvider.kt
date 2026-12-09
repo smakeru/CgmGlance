@@ -236,6 +236,7 @@ class GlucoseWidgetProvider : AppWidgetProvider() {
                 when (source) {
                     GlucoseSource.LINX -> listOf("com.microtech.aidexx.mgdl", "com.microtech.aidexx")
                     GlucoseSource.DEXCOM_ONE_PLUS -> listOf("com.dexcom.d1plus")
+                    GlucoseSource.OTTAI -> listOf("com.ottai.seas")
                 }
             val launch =
                 packages.firstNotNullOfOrNull { context.packageManager.getLaunchIntentForPackage(it) }

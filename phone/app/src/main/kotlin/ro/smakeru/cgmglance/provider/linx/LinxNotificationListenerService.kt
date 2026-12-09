@@ -8,9 +8,11 @@ import ro.smakeru.cgmglance.phone.CgmGlanceApplication
 import ro.smakeru.cgmglance.phone.SensorCapture
 import ro.smakeru.cgmglance.provider.dexcom.DexcomNotificationParser
 import ro.smakeru.cgmglance.provider.dexcom.DexcomNotificationReader
+import ro.smakeru.cgmglance.provider.ottai.OttaiNotificationParser
+import ro.smakeru.cgmglance.provider.ottai.OttaiNotificationReader
 
 /**
- * One system permission for both sensors. Android's notification-access list uses the application
+ * One system permission for every sensor. Android's notification-access list uses the application
  * label, so two services in one APK can appear as indistinguishable "CGM Glance" switches.
  *
  * Keep the original LinX component name to preserve existing LinX grants on upgrade. This class
@@ -21,12 +23,19 @@ import ro.smakeru.cgmglance.provider.dexcom.DexcomNotificationReader
 class LinxNotificationListenerService : NotificationListenerService() {
     private val linx by lazy { LinxNotificationReader(applicationContext) }
     private val dexcom by lazy { DexcomNotificationReader(applicationContext) }
+    private val ottai by lazy { OttaiNotificationReader(applicationContext) }
 
     override fun onNotificationPosted(sbn: StatusBarNotification?) {
-        when (sbn?.packageName) {
+        val pkg = sbn?.packageName ?: return
+        // Recording does not replace reading: a supported vendor can still be captured to
+        // diagnose a layout change after an update.
+        if (pkg in SensorCapture.CAPTURED_PACKAGES) {
+            (application as? CgmGlanceApplication)?.capture?.onNotification(sbn)
+        }
+        when (pkg) {
             in LinxNotificationParser.SUPPORTED_PACKAGES -> linx.onNotificationPosted(sbn)
             DexcomNotificationParser.SUPPORTED_PACKAGE -> dexcom.onNotificationPosted(sbn)
-            in SensorCapture.CAPTURED_PACKAGES -> (application as? CgmGlanceApplication)?.capture?.onNotification(sbn)
+            OttaiNotificationParser.SUPPORTED_PACKAGE -> ottai.onNotificationPosted(sbn)
         }
     }
 

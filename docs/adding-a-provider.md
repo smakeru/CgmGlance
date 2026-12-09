@@ -56,7 +56,9 @@ Non-negotiable rules, each of which exists because breaking it is dangerous rath
 - **Never infer the unit.** Read it, or refuse the reading. Guessing turns 6.2 mmol/L into
   6 mg/dL.
 - **Never take the timestamp from displayed text.** Vendor apps render ages relatively and in
-  their own language. Use `StatusBarNotification.postTime`.
+  their own language. Use `StatusBarNotification.postTime`. One exception: a displayed absolute
+  clock may make a reading *older* than its posting time, never fresher, when the vendor reposts
+  stale values (see `docs/providers/ottai.md`).
 - **Return a reason on failure**, not just null. The status screen shows it, and it is how the
   next breakage gets diagnosed.
 - **Build readings through `GlucoseReading.create`**, so the plausibility bounds apply to every

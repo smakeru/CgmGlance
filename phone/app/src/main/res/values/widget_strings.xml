@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="widget_name">Glucose</string>
-    <string name="widget_description">Glucose, calculated trend and reading age from LinX or Dexcom ONE+.</string>
+    <string name="widget_description">Glucose, calculated trend and reading age from LinX, Dexcom ONE+ or Ottai.</string>
     <string name="widget_config_title">Widget source</string>
     <string name="widget_config_description">Choose independently for this widget. Tap the widget to open the official source app, or CgmGlance if it is unavailable.</string>
     <string name="widget_follow_selected">Follow the source selected for the watch</string>

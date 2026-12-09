@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Needed to resolve the vendor's resource ids while reading its custom notification layout. -->
+    <queries>
+        <package android:name="com.ottai.seas" />
+    </queries>
+</manifest>

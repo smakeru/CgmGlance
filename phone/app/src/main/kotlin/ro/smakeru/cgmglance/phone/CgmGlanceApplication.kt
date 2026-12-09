@@ -14,6 +14,9 @@ import ro.smakeru.cgmglance.provider.linx.LinxNotificationListenerService
 import ro.smakeru.cgmglance.provider.linx.LinxParseFailure
 import ro.smakeru.cgmglance.provider.linx.LinxProviderBus
 import ro.smakeru.cgmglance.provider.linx.LinxReadingSink
+import ro.smakeru.cgmglance.provider.ottai.OttaiParseFailure
+import ro.smakeru.cgmglance.provider.ottai.OttaiProviderBus
+import ro.smakeru.cgmglance.provider.ottai.OttaiReadingSink
 import ro.smakeru.cgmglance.sync.PrefsPayload
 
 /** Wires the small object graph, including both readers behind one Android-created listener. */
@@ -84,6 +87,7 @@ class CgmGlanceApplication : Application() {
         watchdog.arm()
         LinxProviderBus.sink = LinxSink()
         DexcomProviderBus.sink = DexcomSink()
+        OttaiProviderBus.sink = OttaiSink()
         sendPreferencesToWatch()
     }
 
@@ -181,6 +185,16 @@ class CgmGlanceApplication : Application() {
 
         override fun onParseFailure(reason: DexcomParseFailure) =
             sources.recordFailure(GlucoseSource.DEXCOM_ONE_PLUS, reason.name)
+    }
+
+    private inner class OttaiSink : OttaiReadingSink {
+        override fun onReading(
+            reading: GlucoseReading,
+            unit: GlucoseUnit,
+            usedFallback: Boolean,
+        ) = acceptReading(GlucoseSource.OTTAI, reading, usedFallback)
+
+        override fun onParseFailure(reason: OttaiParseFailure) = sources.recordFailure(GlucoseSource.OTTAI, reason.name)
     }
 
     private companion object {

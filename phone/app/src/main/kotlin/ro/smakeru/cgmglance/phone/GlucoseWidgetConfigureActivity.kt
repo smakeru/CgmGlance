@@ -71,6 +71,7 @@ class GlucoseWidgetConfigureActivity : ComponentActivity() {
                                 "" to stringResource(R.string.widget_follow_selected),
                                 GlucoseSource.LINX.name to GlucoseSource.LINX.label,
                                 GlucoseSource.DEXCOM_ONE_PLUS.name to GlucoseSource.DEXCOM_ONE_PLUS.label,
+                                GlucoseSource.OTTAI.name to GlucoseSource.OTTAI.label,
                             )
                         choices.forEach { (key, label) ->
                             Row(

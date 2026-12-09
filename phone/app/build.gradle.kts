@@ -91,6 +91,7 @@ dependencies {
     // Brings in the notification listener service and its manifest entry.
     implementation(project(":provider:linx"))
     implementation(project(":provider:dexcom"))
+    implementation(project(":provider:ottai"))
 
     // The only channel to the watch, and the project's only Play Services dependency.
     implementation(libs.play.services.wearable)

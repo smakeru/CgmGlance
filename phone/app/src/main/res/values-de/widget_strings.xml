@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="widget_name">Glukose</string>
-    <string name="widget_description">Glukosewert, berechneter Trend und Alter des Messwerts von LinX oder Dexcom ONE+.</string>
+    <string name="widget_description">Glukosewert, berechneter Trend und Alter des Messwerts von LinX, Dexcom ONE+ oder Ottai.</string>
     <string name="widget_config_title">Quelle des Widgets</string>
     <string name="widget_config_description">Für dieses Widget einzeln wählbar. Ein Tipp auf das Widget öffnet die offizielle App der Quelle oder CgmGlance, wenn diese nicht verfügbar ist.</string>
     <string name="widget_follow_selected">Der für die Uhr gewählten Quelle folgen</string>

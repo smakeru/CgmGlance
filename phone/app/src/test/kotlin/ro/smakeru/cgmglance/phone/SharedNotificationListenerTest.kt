@@ -23,6 +23,10 @@ import ro.smakeru.cgmglance.provider.linx.LinxNotificationParser
 import ro.smakeru.cgmglance.provider.linx.LinxParseFailure
 import ro.smakeru.cgmglance.provider.linx.LinxProviderBus
 import ro.smakeru.cgmglance.provider.linx.LinxReadingSink
+import ro.smakeru.cgmglance.provider.ottai.OttaiNotificationParser
+import ro.smakeru.cgmglance.provider.ottai.OttaiParseFailure
+import ro.smakeru.cgmglance.provider.ottai.OttaiProviderBus
+import ro.smakeru.cgmglance.provider.ottai.OttaiReadingSink
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
@@ -66,12 +70,27 @@ class SharedNotificationListenerTest {
                     failures += GlucoseSource.DEXCOM_ONE_PLUS
                 }
             }
+        OttaiProviderBus.sink =
+            object : OttaiReadingSink {
+                override fun onReading(
+                    reading: GlucoseReading,
+                    unit: GlucoseUnit,
+                    usedFallback: Boolean,
+                ) {
+                    readings += GlucoseSource.OTTAI to reading
+                }
+
+                override fun onParseFailure(reason: OttaiParseFailure) {
+                    failures += GlucoseSource.OTTAI
+                }
+            }
     }
 
     @After
     fun detachReaders() {
         LinxProviderBus.sink = null
         DexcomProviderBus.sink = null
+        OttaiProviderBus.sink = null
     }
 
     private fun postedNotification(
@@ -134,6 +153,34 @@ class SharedNotificationListenerTest {
     fun `Dexcom group summaries remain ignored by the common listener`() {
         val summary = dexcomNotification().apply { flags = flags or Notification.FLAG_GROUP_SUMMARY }
         service.onNotificationPosted(postedNotification("com.dexcom.d1plus", summary))
+        assertTrue(readings.isEmpty())
+        assertTrue(failures.isEmpty())
+    }
+
+    @Test
+    fun `the ongoing Ottai notification reaches only the Ottai sink`() {
+        val notification =
+            Notification
+                .Builder(context, "synthetic")
+                .setContentTitle("Ottai")
+                .setContentText("124 mg/dL →")
+                .setOngoing(true)
+                .build()
+        service.onNotificationPosted(postedNotification(OttaiNotificationParser.SUPPORTED_PACKAGE, notification))
+        assertEquals(listOf(GlucoseSource.OTTAI to 124), readings.map { it.first to it.second.mgdl })
+        assertEquals(posted, readings.single().second.timestampMillis)
+        assertTrue(failures.isEmpty())
+    }
+
+    @Test
+    fun `Ottai alerts are skipped without overwriting diagnostics`() {
+        val alert =
+            Notification
+                .Builder(context, "synthetic")
+                .setContentTitle("Signal Loss")
+                .setContentText("No readings synced, please check if the Bluetooth is ON.")
+                .build()
+        service.onNotificationPosted(postedNotification(OttaiNotificationParser.SUPPORTED_PACKAGE, alert))
         assertTrue(readings.isEmpty())
         assertTrue(failures.isEmpty())
     }

@@ -6,6 +6,7 @@ enum class GlucoseSource(
 ) {
     LINX("LinX"),
     DEXCOM_ONE_PLUS("Dexcom ONE+"),
+    OTTAI("Ottai"),
     ;
 
     companion object {

@@ -8,7 +8,7 @@
     <string name="health_ok_title">Fonctionne</string>
     <string name="health_ok_body">Les mesures arrivent et la montre a la plus récente.</string>
     <string name="health_no_permission_title">Accès aux notifications requis</string>
-    <string name="health_no_permission_body">Cette application lit la glycémie dans les notifications de LinX ou de Dexcom ONE+. Activez l’unique entrée « CGM Glance » dans l’accès aux notifications, puis choisissez votre capteur dans les Paramètres. Si seule l’ancienne entrée Dexcom était activée avant cette mise à jour, accordez l’accès une nouvelle fois. Les autres applications sont ignorées.</string>
+    <string name="health_no_permission_body">Cette application lit la glycémie dans les notifications de LinX, de Dexcom ONE+ ou d’Ottai. Activez l’unique entrée « CGM Glance » dans l’accès aux notifications, puis choisissez votre capteur dans les Paramètres. Si seule l’ancienne entrée Dexcom était activée avant cette mise à jour, accordez l’accès une nouvelle fois. Les autres applications sont ignorées.</string>
     <string name="health_waiting_title">En attente de la première mesure</string>
     <string name="health_waiting_body">L’autorisation est accordée. Ouvrez l’application CGM sélectionnée pour qu’elle actualise sa notification. Pour Dexcom ONE+, activez « Quick Glance ».</string>
     <string name="health_not_receiving_title">Aucune mesure reçue</string>
@@ -59,7 +59,7 @@
     <string name="settings_title">Paramètres</string>
     <string name="settings_source_title">Source pour la montre et Health Connect</string>
     <string name="settings_source_data_note">Glycémie uniquement · tendance calculée par CGM Glance</string>
-    <string name="settings_source_note">LinX est sélectionné par défaut et a la priorité lorsque les deux capteurs fonctionnent. La source ne change jamais automatiquement. Sélectionnez Dexcom ONE+ ici quand vous êtes prêt. Les historiques restent séparés. Si la nouvelle source n’a pas encore de mesure, la montre conserve la valeur précédente avec son âge d’origine jusqu’à ce qu’une mesure arrive.</string>
+    <string name="settings_source_note">LinX est sélectionné par défaut et a la priorité lorsque les deux capteurs fonctionnent. La source ne change jamais automatiquement. Sélectionnez Dexcom ONE+ ou Ottai ici quand vous êtes prêt. Les historiques restent séparés. Si la nouvelle source n’a pas encore de mesure, la montre conserve la valeur précédente avec son âge d’origine jusqu’à ce qu’une mesure arrive.</string>
     <string name="settings_dexcom_note">Activez « Quick Glance » dans Dexcom ONE+ et accordez l’accès aux notifications à l’unique entrée « CGM Glance » (partagée avec LinX). La glycémie doit comporter une unité explicite ; les notifications ambiguës sont refusées.</string>
     <string name="settings_subtitle">Utilisé uniquement pour la couleur et la formulation. Cette application n’alerte jamais sur ces valeurs — les alarmes restent du ressort de l’application officielle.</string>
     <string name="field_urgent_low">Très bas</string>
@@ -160,6 +160,6 @@
     <string name="guide_widget_step2_title">Faites glisser CGM Glance sur l’écran</string>
     <string name="guide_widget_step2_body">Trouvez CGM Glance dans la liste des widgets, puis maintenez le doigt sur le widget Glycémie pour le placer où vous voulez.</string>
     <string name="guide_widget_step3_title">Choisissez la source du widget</string>
-    <string name="guide_widget_step3_body">Choisissez si le widget suit la source de la montre ou reste fixé sur LinX ou Dexcom ONE+, puis touchez Enregistrer.</string>
+    <string name="guide_widget_step3_body">Choisissez si le widget suit la source de la montre ou reste fixé sur LinX, Dexcom ONE+ ou Ottai, puis touchez Enregistrer.</string>
     <string name="guide_widget_tip">Astuce : toucher le widget ouvre l’application officielle du capteur. Vous pouvez placer deux widgets côte à côte pour comparer deux capteurs.</string>
 </resources>

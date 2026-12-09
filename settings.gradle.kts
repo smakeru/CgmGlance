@@ -28,6 +28,7 @@ include(":core:sync-contract")
 // tested against captured layouts without a device; only the RemoteViews extraction is Android.
 include(":provider:linx")
 include(":provider:dexcom")
+include(":provider:ottai")
 
 // Acquires glucose from the official CGM app, validates it, and syncs it to the watch.
 include(":phone:app")

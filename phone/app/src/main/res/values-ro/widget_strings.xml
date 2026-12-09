@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="widget_name">Glicemie</string>
-    <string name="widget_description">Glicemie, trend calculat și vârsta citirii din LinX sau Dexcom ONE+.</string>
+    <string name="widget_description">Glicemie, trend calculat și vârsta citirii din LinX, Dexcom ONE+ sau Ottai.</string>
     <string name="widget_config_title">Sursa widgetului</string>
     <string name="widget_config_description">Alege separat pentru acest widget. Atingerea widgetului deschide aplicația oficială a sursei sau CgmGlance dacă aceasta nu este disponibilă.</string>
     <string name="widget_follow_selected">Urmărește sursa selectată pentru ceas</string>

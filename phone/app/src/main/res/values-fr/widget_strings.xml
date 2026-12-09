@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="widget_name">Glycémie</string>
-    <string name="widget_description">Glycémie, tendance calculée et âge de la mesure depuis LinX ou Dexcom ONE+.</string>
+    <string name="widget_description">Glycémie, tendance calculée et âge de la mesure depuis LinX, Dexcom ONE+ ou Ottai.</string>
     <string name="widget_config_title">Source du widget</string>
     <string name="widget_config_description">À choisir séparément pour ce widget. Toucher le widget ouvre l’application officielle de la source, ou CgmGlance si elle n’est pas disponible.</string>
     <string name="widget_follow_selected">Suivre la source sélectionnée pour la montre</string>

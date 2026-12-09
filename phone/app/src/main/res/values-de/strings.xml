@@ -5,7 +5,7 @@
     <string name="health_ok_title">Funktioniert</string>
     <string name="health_ok_body">Messwerte kommen an und die Uhr hat den neuesten.</string>
     <string name="health_no_permission_title">Benachrichtigungszugriff erforderlich</string>
-    <string name="health_no_permission_body">Diese App liest den Glukosewert aus den Benachrichtigungen von LinX oder Dexcom ONE+. Aktiviere den einzigen Eintrag „CGM Glance“ im Benachrichtigungszugriff und wähle dann deinen Sensor in den Einstellungen. War vor diesem Update nur der alte Dexcom-Eintrag aktiv, erteile den Zugriff einmal erneut. Andere Apps werden ignoriert.</string>
+    <string name="health_no_permission_body">Diese App liest den Glukosewert aus den Benachrichtigungen von LinX, Dexcom ONE+ oder Ottai. Aktiviere den einzigen Eintrag „CGM Glance“ im Benachrichtigungszugriff und wähle dann deinen Sensor in den Einstellungen. War vor diesem Update nur der alte Dexcom-Eintrag aktiv, erteile den Zugriff einmal erneut. Andere Apps werden ignoriert.</string>
     <string name="health_waiting_title">Warte auf den ersten Messwert</string>
     <string name="health_waiting_body">Die Berechtigung ist erteilt. Öffne die gewählte CGM-App, damit sie ihre Benachrichtigung aktualisiert. Aktiviere bei Dexcom ONE+ „Quick Glance“.</string>
     <string name="health_not_receiving_title">Keine Messwerte</string>
@@ -55,7 +55,7 @@
     <string name="settings_title">Einstellungen</string>
     <string name="settings_source_title">Quelle für Uhr und Health Connect</string>
     <string name="settings_source_data_note">Nur Glukose · Trend von CGM Glance berechnet</string>
-    <string name="settings_source_note">LinX ist standardmäßig gewählt und hat Vorrang, wenn beide Sensoren laufen. Die Quelle wechselt nie automatisch. Wähle hier Dexcom ONE+, wenn du so weit bist. Die Verläufe bleiben getrennt. Hat die neue Quelle noch keinen Messwert, behält die Uhr den vorherigen Wert mit seinem ursprünglichen Alter, bis einer eintrifft.</string>
+    <string name="settings_source_note">LinX ist standardmäßig gewählt und hat Vorrang, wenn beide Sensoren laufen. Die Quelle wechselt nie automatisch. Wähle hier Dexcom ONE+ oder Ottai, wenn du so weit bist. Die Verläufe bleiben getrennt. Hat die neue Quelle noch keinen Messwert, behält die Uhr den vorherigen Wert mit seinem ursprünglichen Alter, bis einer eintrifft.</string>
     <string name="settings_dexcom_note">Aktiviere „Quick Glance“ in Dexcom ONE+ und erteile dem einzigen Eintrag „CGM Glance“ (gemeinsam mit LinX) den Benachrichtigungszugriff. Der Glukosewert muss eine ausdrückliche Einheit enthalten; mehrdeutige Benachrichtigungen werden abgelehnt.</string>
     <string name="settings_subtitle">Wird nur für Farbe und Formulierung verwendet. Diese App warnt nie anhand dieser Werte — Alarme bleiben Sache der offiziellen App.</string>
     <string name="field_urgent_low">Sehr niedrig</string>
@@ -156,6 +156,6 @@
     <string name="guide_widget_step2_title">CGM Glance auf den Bildschirm ziehen</string>
     <string name="guide_widget_step2_body">Suche CGM Glance in der Widget-Liste, halte das Widget „Glukose“ gedrückt und platziere es an der gewünschten Stelle.</string>
     <string name="guide_widget_step3_title">Quelle des Widgets wählen</string>
-    <string name="guide_widget_step3_body">Wähle, ob das Widget der Quelle der Uhr folgt oder fest auf LinX bzw. Dexcom ONE+ bleibt, und tippe dann auf Speichern.</string>
+    <string name="guide_widget_step3_body">Wähle, ob das Widget der Quelle der Uhr folgt oder fest auf LinX, Dexcom ONE+ bzw. Ottai bleibt, und tippe dann auf Speichern.</string>
     <string name="guide_widget_tip">Tipp: Ein Tipp auf das Widget öffnet die offizielle Sensor-App. Du kannst zwei Widgets nebeneinander platzieren, um zwei Sensoren zu vergleichen.</string>
 </resources>
