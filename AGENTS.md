@@ -40,6 +40,7 @@ Proiectul este conectat la **Google Play Android Developer API v3** prin contul 
   python scripts/publish_play.py --bump none --target both --upload production
   ```
   Verifică întâi versiunea pe `internal` / `alpha`. `wear:production` moștenește țările de la `production`.
+- **Reguli `versionName`** (afișat pe telefon, sus în dreapta): `--bump` crește automat ultima cifră (`1.6.0` → `1.6.1` → …), deci fiecare build urcat are numele lui. Un salt (senzor nou, funcție mare) se face cu `--version-name`, de ex. `--bump phone --version-name 1.7.0`. Telefonul a sărit de la `1.2.5` la `1.6.0` (versionCode `19`) pentru suportul Ottai.
 - **Reguli `versionCode`**:
   - Telefon (`phone/app/build.gradle.kts`): numere mici incrementale (ex. `5`, `6`, ...). Piste API: `internal`, `alpha`, `production`.
   - Ceas (`wear/app/build.gradle.kts`): offset de `1_000_000` (ex. `1_000_004`, `1_000_005`, ...). Piste API dedicate: `wear:internal`, `wear:production`.

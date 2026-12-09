@@ -14,6 +14,9 @@ Usage examples:
 
   4. Upload already-built bundles to Internal Testing without bumping:
      python scripts/publish_play.py --bump none --upload internal
+
+  5. Jump the phone to a new version line (later bumps continue 1.6.1, 1.6.2, ...):
+     python scripts/publish_play.py --bump phone --version-name 1.6.0 --target phone --build --upload internal
 """
 
 from __future__ import annotations
@@ -67,6 +70,32 @@ def bump_version_code(gradle_file: Path, is_wear: bool = False) -> int:
     )
     gradle_file.write_text(updated, encoding="utf-8", newline="\n")
     return next_code
+
+
+def set_version_name(gradle_file: Path, explicit: str | None = None) -> str:
+    """Sets versionName to `explicit`, or increments its last numeric part (1.6.0 -> 1.6.1).
+
+    The phone shows versionName on its main screen, so every uploaded build gets its own name:
+    a tester or user can then tell from the screen alone exactly which build they are running.
+    """
+    text = gradle_file.read_text(encoding="utf-8")
+    name_match = re.search(r'(versionName\s*=\s*")([^"]+)(")', text)
+    if not name_match:
+        raise RuntimeError(f"Could not find versionName in {gradle_file}")
+    current = name_match.group(2)
+    if explicit is not None:
+        if not re.fullmatch(r"[0-9]+(\.[0-9]+)*", explicit):
+            raise RuntimeError(f"--version-name must look like 1.6.0, got {explicit!r}")
+        next_name = explicit
+    else:
+        parts = current.split(".")
+        if not parts[-1].isdigit():
+            raise RuntimeError(f"Cannot auto-increment versionName {current!r}; pass --version-name")
+        parts[-1] = str(int(parts[-1]) + 1)
+        next_name = ".".join(parts)
+    updated = text[: name_match.start(2)] + next_name + text[name_match.end(2) :]
+    gradle_file.write_text(updated, encoding="utf-8", newline="\n")
+    return next_name
 
 
 def build_bundles(target: str) -> None:
@@ -293,7 +322,12 @@ def main() -> None:
         "--bump",
         choices=["phone", "wear", "both", "none"],
         default="none",
-        help="Which module versionCode to increment before building",
+        help="Which module to bump before building: versionCode +1 and the last part of versionName +1",
+    )
+    parser.add_argument(
+        "--version-name",
+        default=None,
+        help="Explicit versionName for the bumped module(s), e.g. 1.6.0, instead of auto-increment",
     )
     parser.add_argument(
         "--target",
@@ -329,12 +363,17 @@ def main() -> None:
         list_tracks_status(args.key_file)
         return
 
+    if args.version_name and args.bump == "none":
+        parser.error("--version-name needs --bump phone|wear|both")
+
     if args.bump in ("phone", "both"):
         new_p = bump_version_code(PHONE_GRADLE, is_wear=False)
-        print(f"==> Bumped Phone versionCode to {new_p}")
+        name_p = set_version_name(PHONE_GRADLE, args.version_name)
+        print(f"==> Bumped Phone to versionCode {new_p}, versionName {name_p}")
     if args.bump in ("wear", "both"):
         new_w = bump_version_code(WEAR_GRADLE, is_wear=True)
-        print(f"==> Bumped Wear OS versionCode to {new_w}")
+        name_w = set_version_name(WEAR_GRADLE, args.version_name)
+        print(f"==> Bumped Wear OS to versionCode {new_w}, versionName {name_w}")
 
     if args.build:
         build_bundles(args.target)
