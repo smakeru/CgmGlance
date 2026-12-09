@@ -10,7 +10,7 @@ Acest fișier (`AGENTS.md`) este încărcat automat în memoria locală a proiec
 - **Application ID**: `ro.smakeru.cgmglance` (identic pe `:phone:app` și `:wear:app`)
 - **Dezvoltator**: `Viorel D` (`draganviorel25@gmail.com`) — Cont Personal
 - **Google Play Console (Publishing Overview)**: `https://play.google.com/console/u/0/developers/7918042599438566714/app/4972634000184074064/publishing`
-- **Stare**: acces la producție acordat pe 2026-11-23; prima trimitere (telefon `15`, ceas `1_000_006`) a fost respinsă. Telefon `15` + ceas `1_000_007` sunt **publicate în producție din 2026-12-08** (trimiterea #20), inclusiv testarea deschisă Wear OS. Starea examinării se vede doar în Play Console (*Activitatea de trimitere*), nu în `--status`.
+- **Stare**: acces la producție acordat pe 2026-11-23; prima trimitere (telefon `15`, ceas `1_000_006`) a fost respinsă. Telefon `15` + ceas `1_000_007` sunt **publicate în producție din 2026-12-08** (trimiterea #20), inclusiv testarea deschisă Wear OS. Pe 2026-12-09 telefonul `18` (suport Ottai) a fost trimis în producție; ceasul a rămas `1_000_007`. Starea examinării se vede doar în Play Console (*Activitatea de trimitere*), nu în `--status`.
 - **Link Google Play Store (public)**: `https://play.google.com/store/apps/details?id=ro.smakeru.cgmglance`
 - **Grup Google Testeri** (folosit la testarea închisă; rămâne pentru versiuni de probă): `https://groups.google.com/g/cgm-glance-testers` (`cgm-glance-testers@googlegroups.com`)
 - **Link Testare Internă**: `https://play.google.com/apps/internaltest/4701313260176212479`

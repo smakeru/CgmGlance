@@ -63,7 +63,8 @@ python scripts/publish_play.py --bump none --target both --upload alpha
   - Pista de testare internă în API: `internal`
   - Pista de testare închisă în API: `alpha`
   - Pista de producție în API: `production`
-  - Versiune curentă: `versionCode = 15` (`versionName = "1.2.5"`) pe `internal`, `alpha` și `production`.
+  - Versiune curentă: `versionCode = 18` (`versionName = "1.2.5"`) pe `internal` și `production` (trimisă la examinare pe 2026-12-09); `alpha` a rămas pe `15`.
+  - Atenție: `15` și `18` au același `versionName`. La următoarea lansare cu funcții noi, crește și `versionName` (ex. `1.3.0`), ca versiunea să se poată deosebi în Play Store.
 - **Ceas Wear OS (`:wear:app` în `wear/app/build.gradle.kts`)**:
   - Are offset de `1_000_000` față de telefon pentru a nu se ciocni niciodată codurile de versiune.
   - Pista de testare internă în API: `wear:internal`
@@ -101,6 +102,16 @@ telefon `1.2.5 (15)`, ceas `1.2 (1000006)` — a fost făcută în aceeași zi (
 ceas `1.2 (1000007)`), trimiterea #20 din **2026-12-03** — producție și testare deschisă, pentru
 telefon și Wear OS, plus fișa din magazin — a fost **publicată pe 2026-12-08**. Aceasta este prima
 publicare în producție; până atunci, ultima publicare fusese testarea închisă Alpha, pe 2026-11-21.
+
+**2026-12-09 — suport Ottai.** Telefon `1.2.5 (18)` promovat din `internal` în `production`, fără
+build nou (exact binarul testat). Ceasul a rămas `1.2 (1000007)`. Ottai a fost implementat fără
+senzor, din captura unui tester extern (vezi `docs/providers/ottai.md`); versiunile `16` și `17`
+au fost doar build-uri de test pe `internal`.
+
+```powershell
+# Promovează în producție doar telefonul deja testat pe internal:
+python scripts/publish_play.py --bump none --target phone --upload production
+```
 
 ```powershell
 # Lansează în producție versiunile deja încărcate (telefon + ceas), la 100%:
