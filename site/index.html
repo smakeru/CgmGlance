@@ -798,11 +798,21 @@
     document.documentElement.lang = en ? 'en' : 'ro';
     document.getElementById('btn-en').setAttribute('aria-pressed', String(en));
     document.getElementById('btn-ro').setAttribute('aria-pressed', String(!en));
-    try { localStorage.setItem('cgm_glance_lang', en ? 'en' : 'ro'); } catch (e) {}
   }
-  document.getElementById('btn-ro').addEventListener('click', function () { setLang('ro'); });
-  document.getElementById('btn-en').addEventListener('click', function () { setLang('en'); });
-  try { if (localStorage.getItem('cgm_glance_lang') === 'en') setLang('en'); } catch (e) {}
+  function chooseLang(lang) {
+    setLang(lang);
+    try { localStorage.setItem('cgm_glance_lang', lang); } catch (e) {}
+  }
+  document.getElementById('btn-ro').addEventListener('click', function () { chooseLang('ro'); });
+  document.getElementById('btn-en').addEventListener('click', function () { chooseLang('en'); });
+  // Respect an explicit choice; otherwise use the browser language, with English as fallback.
+  // No IP lookup or location permission is needed, and automatic detection is not saved.
+  var preferredLang = /^ro(?:-|$)/i.test(navigator.language || '') ? 'ro' : 'en';
+  try {
+    var savedLang = localStorage.getItem('cgm_glance_lang');
+    if (savedLang === 'ro' || savedLang === 'en') preferredLang = savedLang;
+  } catch (e) {}
+  setLang(preferredLang);
 
   // Hero demo: watch and widget show the same example reading
   (function () {
