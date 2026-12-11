@@ -286,11 +286,7 @@ fun SettingsScreen(
         LanguagePicker(current = currentLanguage, onSelect = onSelectLanguage)
         Spacer(Modifier.height(12.dp))
 
-        Spacer(Modifier.height(16.dp))
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-        Spacer(Modifier.height(20.dp))
-        CaptureSection(capture)
-        Spacer(Modifier.height(12.dp))
+        CaptureSection(capture, source)
     }
 }
 
@@ -304,13 +300,18 @@ class CaptureControls(
 )
 
 /**
- * For testers of a sensor this app cannot read yet. Applied on tap, like the language, because
- * it is not part of what Save stores and a tester should not lose it to a forgotten Save.
+ * Optional Ottai diagnostics, revealed on request. Existing captures remain accessible even
+ * after switching sources. Opening this panel never starts recording; consent is separate.
+ * Capture is applied immediately, independently of the source setting's Save button.
  */
 @Composable
-private fun CaptureSection(controls: CaptureControls) {
+private fun CaptureSection(
+    controls: CaptureControls,
+    source: GlucoseSource,
+) {
     var enabled by remember { mutableStateOf(controls.initiallyEnabled) }
     var count by remember { mutableIntStateOf(controls.count()) }
+    var expanded by remember { mutableStateOf(controls.initiallyEnabled || controls.count() > 0) }
 
     // The vendor app posts on its own schedule; keep the number honest while the screen is open.
     LaunchedEffect(enabled) {
@@ -318,6 +319,18 @@ private fun CaptureSection(controls: CaptureControls) {
             count = controls.count()
             delay(2_000)
         }
+    }
+
+    if (source != GlucoseSource.OTTAI && !enabled && count == 0) return
+
+    Spacer(Modifier.height(16.dp))
+    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+    Spacer(Modifier.height(20.dp))
+    if (!expanded) {
+        TextButton(onClick = { expanded = true }) {
+            Text(stringResource(R.string.action_capture_debug))
+        }
+        return
     }
 
     Text(stringResource(R.string.settings_capture_title), style = MaterialTheme.typography.titleMedium)

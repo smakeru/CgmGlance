@@ -79,8 +79,9 @@
     <string name="settings_language_subtitle">S’applique à cette application, à ses widgets et à ses notifications. La montre suit la langue de la montre.</string>
     <string name="settings_language_system">Langue du système</string>
 
-    <string name="settings_capture_title">Aider à ajouter un nouveau capteur</string>
-    <string name="settings_capture_subtitle">Réservé aux testeurs. Enregistre la façon dont l\'app Ottai affiche votre glycémie (sa notification et les données qu\'elle diffuse), afin d\'en ajouter la prise en charge. Rien ne quitte ce téléphone sauf si vous le partagez vous-même. La capture contient vos valeurs de glycémie.</string>
+    <string name="action_capture_debug">Activer le diagnostic Ottai</string>
+    <string name="settings_capture_title">Diagnostic Ottai</string>
+    <string name="settings_capture_subtitle">Uniquement pour le dépannage. La capture activée enregistre les notifications Ottai et les messages de glycémie reçus, y compris vos valeurs de glycémie. Rien ne quitte ce téléphone sauf si vous le partagez vous-même. Ouvrir le diagnostic ne démarre pas la capture.</string>
     <string name="settings_capture_enabled">Capturer les données Ottai</string>
     <string name="settings_capture_count">Enregistrements capturés : %1$d</string>
     <string name="action_capture_share">Partager la capture</string>

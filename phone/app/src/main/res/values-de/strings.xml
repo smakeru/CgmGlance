@@ -75,8 +75,9 @@
     <string name="settings_language_subtitle">Gilt für diese App, ihre Widgets und ihre Benachrichtigungen. Die Uhr folgt der Sprache der Uhr.</string>
     <string name="settings_language_system">Systemsprache</string>
 
-    <string name="settings_capture_title">Hilf mit, einen neuen Sensor hinzuzufügen</string>
-    <string name="settings_capture_subtitle">Nur für Tester. Zeichnet auf, wie die Ottai-App deinen Glukosewert anzeigt (ihre Benachrichtigung und gesendete Daten), damit Unterstützung dafür entwickelt werden kann. Nichts verlässt dieses Telefon, außer du teilst es selbst. Die Aufzeichnung enthält deine Glukosewerte.</string>
+    <string name="action_capture_debug">Ottai-Diagnose aktivieren</string>
+    <string name="settings_capture_title">Ottai-Diagnose</string>
+    <string name="settings_capture_subtitle">Nur zur Fehlerdiagnose. Die aktivierte Aufzeichnung speichert Ottai-Benachrichtigungen und empfangene Glukose-Broadcasts einschließlich deiner Glukosewerte. Nichts verlässt dieses Telefon, außer du teilst es selbst. Das Öffnen der Diagnose startet keine Aufzeichnung.</string>
     <string name="settings_capture_enabled">Ottai-Daten aufzeichnen</string>
     <string name="settings_capture_count">Aufgezeichnete Einträge: %1$d</string>
     <string name="action_capture_share">Aufzeichnung teilen</string>

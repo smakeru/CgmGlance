@@ -8,6 +8,7 @@ import androidx.wear.watchface.complications.data.LongTextComplicationData
 import androidx.wear.watchface.complications.data.PlainComplicationText
 import androidx.wear.watchface.complications.data.RangedValueComplicationData
 import androidx.wear.watchface.complications.data.ShortTextComplicationData
+import androidx.wear.watchface.complications.data.TimeRange
 import androidx.wear.watchface.complications.datasource.ComplicationRequest
 import androidx.wear.watchface.complications.datasource.SuspendingComplicationDataSourceService
 import ro.smakeru.cgmglance.domain.glucose.FreshnessPolicy
@@ -15,6 +16,7 @@ import ro.smakeru.cgmglance.domain.glucose.GlucoseUnit
 import ro.smakeru.cgmglance.domain.glucose.ReadingFreshness
 import ro.smakeru.cgmglance.domain.glucose.TrendArrow
 import ro.smakeru.cgmglance.domain.time.Clock
+import java.time.Instant
 
 /**
  * Publishes glucose to any watch face, through the standard complication slots.
@@ -91,12 +93,24 @@ class GlucoseComplicationService : SuspendingComplicationDataSourceService() {
                 deltaMgdl = payload?.deltaMgdl,
             )
 
-        return render(display, request.complicationType)
+        // A watch face caches our last reply. Silence must not leave a glucose number valid
+        // forever: expire it using the original measurement time, not this request's time.
+        // Periodic requests replace it with "--"; native expiry protects against delayed polls.
+        val validTimeRange =
+            if (reading != null && display.hasValue) {
+                TimeRange.before(
+                    Instant.ofEpochMilli(reading.timestampMillis + freshnessPolicy.staleLimitMillis - 1L),
+                )
+            } else {
+                TimeRange.ALWAYS
+            }
+        return render(display, request.complicationType, validTimeRange)
     }
 
     private fun render(
         display: GlucoseDisplay,
         type: ComplicationType,
+        validTimeRange: TimeRange = TimeRange.ALWAYS,
     ): ComplicationData? {
         val description = PlainComplicationText.Builder(texts.describe(display)).build()
 
@@ -109,6 +123,7 @@ class GlucoseComplicationService : SuspendingComplicationDataSourceService() {
                         text = PlainComplicationText.Builder(display.compact).build(),
                         contentDescription = description,
                     ).setTapAction(tapAction)
+                    .setValidTimeRange(validTimeRange)
                     .build()
             }
 
@@ -125,6 +140,7 @@ class GlucoseComplicationService : SuspendingComplicationDataSourceService() {
                         contentDescription = description,
                     ).setTitle(PlainComplicationText.Builder(display.unitLabel).build())
                     .setTapAction(tapAction)
+                    .setValidTimeRange(validTimeRange)
                     .build()
             }
 
@@ -139,6 +155,7 @@ class GlucoseComplicationService : SuspendingComplicationDataSourceService() {
                         contentDescription = description,
                     ).setText(PlainComplicationText.Builder(display.compact).build())
                     .setTapAction(tapAction)
+                    .setValidTimeRange(validTimeRange)
                     .build()
             }
 

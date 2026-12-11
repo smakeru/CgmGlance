@@ -74,14 +74,13 @@
                 android:value="SHORT_TEXT,LONG_TEXT,RANGED_VALUE" />
 
             <!--
-              Zero means push-only. The platform's minimum polling period is five minutes: it
-              would cost battery on every tick regardless of whether anything changed, and
-              still lag a new reading by up to that long. Updates are requested on arrival
-              instead, by WearDataListenerService.
+              New readings still push immediately through WearDataListenerService. Polling is
+              only the silence fallback: re-evaluate freshness even when no new reading arrives.
+              The reply's native validity deadline also prevents indefinitely cached old values.
             -->
             <meta-data
                 android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS"
-                android:value="0" />
+                android:value="300" />
         </service>
 
         <!-- The tile: one swipe from the watch face, no complication slot needed. -->

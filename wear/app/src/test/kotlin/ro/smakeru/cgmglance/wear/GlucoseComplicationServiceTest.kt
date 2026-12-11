@@ -118,6 +118,42 @@ class GlucoseComplicationServiceTest {
     }
 
     @Test
+    fun `cached numeric replies expire at measurement age twenty minutes for every supported slot`() {
+        seed(mgdl = 130, ageMinutes = 7)
+        val measured = assertNotNull(store.loadLatest()).reading.timestampMillis
+        val deadline = Instant.ofEpochMilli(measured + 20 * 60_000L)
+        for (type in listOf(ComplicationType.SHORT_TEXT, ComplicationType.LONG_TEXT, ComplicationType.RANGED_VALUE)) {
+            val data = assertNotNull(request(type))
+            // No new readings or service callbacks are required for the native range to expire.
+            assertEquals(deadline.minusMillis(1), data.validTimeRange.endDateTimeMillis)
+            assertEquals(true, deadline.minusSeconds(1) in data.validTimeRange)
+            assertEquals(false, deadline in data.validTimeRange)
+            assertEquals(false, deadline.plusSeconds(3600) in data.validTimeRange)
+        }
+    }
+
+    @Test
+    fun `stale replies cannot extend the original measurement deadline`() {
+        seed(mgdl = 130, ageMinutes = 15)
+        val measured = assertNotNull(store.loadLatest()).reading.timestampMillis
+        val data = assertNotNull(request(ComplicationType.SHORT_TEXT))
+        assertEquals(Instant.ofEpochMilli(measured + 20 * 60_000L - 1), data.validTimeRange.endDateTimeMillis)
+    }
+
+    @Test
+    fun `no data and editor preview do not themselves expire`() {
+        seed(mgdl = 130, ageMinutes = 45)
+        assertEquals(
+            androidx.wear.watchface.complications.data.TimeRange.ALWAYS,
+            assertNotNull(request(ComplicationType.SHORT_TEXT)).validTimeRange,
+        )
+        assertEquals(
+            androidx.wear.watchface.complications.data.TimeRange.ALWAYS,
+            assertNotNull(service.getPreviewData(ComplicationType.SHORT_TEXT)).validTimeRange,
+        )
+    }
+
+    @Test
     fun `every reply carries a description for a screen reader`() {
         seed(mgdl = 181, ageMinutes = 1)
 
