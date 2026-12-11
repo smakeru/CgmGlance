@@ -186,7 +186,7 @@
 
   /* path of a reading */
   .path { list-style: none; display: grid; gap: 0; }
-  .path li { position: relative; padding: 0 0 28px 28px; border-left: 2px solid var(--accent); display: grid; gap: 4px; }
+  .path li { position: relative; padding: 0 0 28px 28px; border-left: 2px solid var(--accent); display: grid; gap: 4px; align-content: start; }
   .path li::before {
     content: ""; position: absolute; left: -8px; top: 0; width: 14px; height: 14px; border-radius: 50%;
     background: var(--band); border: 3px solid var(--accent);
@@ -221,6 +221,41 @@
   .airplane { margin-top: clamp(36px, 5vw, 56px); display: grid; gap: 12px; }
   .airplane h3 { font-size: clamp(1.5rem, 3.4vw, 2.4rem); line-height: 1.1; }
   .airplane p { color: var(--ink-soft); max-width: 40rem; }
+
+  /* illustrations: inline line art that takes its colours from the theme */
+  .il { display: block; height: 116px; width: auto; max-width: 100%; margin-bottom: 12px; color: var(--ink-soft); overflow: visible; }
+  .il .ln, .fi .ln, .cloud-off .ln { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .il .ac, .fi .ac { stroke: var(--accent); }
+  .il .acf, .fi .acf { fill: var(--accent); stroke: none; }
+  .il .limb { fill: none; stroke: var(--accent-wash); stroke-width: 46; stroke-linecap: round; }
+  .il .surf { fill: var(--surface); }
+  .il .scr { fill: var(--screen); stroke: var(--bezel-edge); stroke-width: 3; }
+  .il .band-strap { fill: var(--bezel); }
+  .il .card { fill: var(--bezel); }
+  .il .tile { fill: #356b5c; }
+  .il .dim { stroke: var(--bezel-edge); stroke-width: 3; stroke-linecap: round; }
+  .il text { font-family: var(--body); font-weight: 700; text-anchor: middle; font-variant-numeric: tabular-nums; }
+  .il .val { fill: var(--in-range); }
+  .il .sub { fill: var(--screen-text); font-weight: 500; }
+  .il .ping { fill: none; stroke: var(--accent); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: ping 2.6s ease-out infinite; }
+  .il .ping.late { animation-delay: 1.3s; }
+  .il .wave { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; animation: wave 2.6s ease-in-out infinite; }
+  .il .wave.late { animation-delay: 0.45s; }
+  @keyframes ping { 0% { opacity: 0.9; transform: scale(0.7); } 100% { opacity: 0; transform: scale(2); } }
+  @keyframes wave { 0%, 100% { opacity: 0.15; } 50% { opacity: 1; } }
+  .cloud-off { width: 44px; height: 30px; flex: none; align-self: center; color: var(--muted); }
+  .cloud-off .strike { stroke: var(--low); stroke-width: 2.5; stroke-linecap: round; }
+  .airplane { align-items: center; }
+  .airplane .il { height: 150px; margin: 0; }
+  .il .trail { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 3 9; stroke-linecap: round; animation: trail 1.6s linear infinite; }
+  @keyframes trail { to { stroke-dashoffset: -24; } }
+  .features dt { display: flex; align-items: center; gap: 10px; }
+  .fi { width: 26px; height: 26px; flex: none; color: var(--accent); }
+  .trace { display: block; width: 100%; height: clamp(48px, 7vw, 84px); margin-top: clamp(20px, 4vw, 44px); }
+  .trace .zone { fill: var(--accent-wash); opacity: 0.6; }
+  .trace .curve { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: 0; animation: draw 1.6s ease-out 0.3s forwards; }
+  .trace .limit { stroke: var(--line); stroke-width: 1; stroke-dasharray: 4 6; vector-effect: non-scaling-stroke; }
+  @keyframes draw { to { opacity: 1; } }
 
   /* install */
   .steps { list-style: none; display: grid; gap: 20px; counter-reset: step; }
@@ -267,7 +302,7 @@
   .tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border-bottom: 1px solid var(--line); }
   .tabs button {
     border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--muted); cursor: pointer;
-    font: 600 0.95rem/1.25 var(--body); padding: 12px 8px; text-align: left; margin-bottom: -1px;
+    font: 600 0.95rem/1.25 var(--body); padding: 12px 8px; text-align: center; margin-bottom: -1px;
   }
   .tabs button:hover { color: var(--ink); }
   .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
@@ -330,10 +365,13 @@
       background: linear-gradient(90deg, transparent, var(--pulse)); animation-name: travel-x;
     }
     .path .via { margin-top: 0; }
+    .path .il + h3 { margin-top: 23px; }
     .steps { grid-template-columns: 1fr 1fr; }
     .shots { grid-template-columns: repeat(3, 1fr); }
     .tabs { grid-template-columns: repeat(4, 1fr); }
     .features { grid-template-columns: 1fr 1fr; }
+    .airplane { grid-template-columns: 1fr auto; column-gap: 40px; }
+    .airplane .il { grid-column: 2; grid-row: 1 / span 4; height: 180px; }
   }
   @media (max-width: 719px) {
     .phones { grid-auto-flow: column; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
@@ -351,6 +389,8 @@
     html { scroll-behavior: auto; }
     * { transition: none !important; }
     .path li::after { animation: none !important; }
+    .il .ping, .il .wave, .il .trail { animation: none !important; opacity: 0.6; }
+    .trace .curve { animation: none !important; opacity: 1; }
   }
 </style>
 </head>
@@ -413,6 +453,12 @@
     </div>
   </section>
 
+  <svg class="trace" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true">
+    <rect class="zone" x="0" y="24" width="1200" height="36"/>
+    <path class="limit" d="M0 24 H1200 M0 60 H1200"/>
+    <path class="curve" d="M0 46 C 80 46, 120 30, 190 34 S 300 56, 370 50 S 470 12, 560 18 S 680 52, 760 48 S 860 36, 930 40 S 1040 66, 1110 54 S 1170 42, 1200 42"/>
+  </svg>
+
   <section class="band section" id="how">
     <div class="wrap">
       <div class="section-head">
@@ -422,17 +468,43 @@
       </div>
       <ol class="path">
         <li>
+          <svg class="il" viewBox="0 0 170 116" aria-hidden="true">
+            <path class="limb" d="M14 96 C 52 70, 104 46, 156 34"/>
+            <circle class="ping" cx="86" cy="60" r="15"/>
+            <circle class="ping late" cx="86" cy="60" r="15"/>
+            <circle class="ln ac surf" cx="86" cy="60" r="15"/>
+            <circle class="acf" cx="86" cy="60" r="5"/>
+          </svg>
           <h3><span lang="ro">Senzor</span><span lang="en">Sensor</span></h3>
           <p lang="ro">LinX, Dexcom ONE+ sau Ottai trimite citirea către aplicația lui oficială, ca de obicei.</p>
           <p lang="en">LinX, Dexcom ONE+ or Ottai sends the reading to its official app, as usual.</p>
         </li>
         <li>
+          <svg class="il" viewBox="0 0 170 116" aria-hidden="true">
+            <rect class="scr" x="54" y="3" width="62" height="110" rx="12"/>
+            <rect class="card" x="60" y="13" width="50" height="24" rx="6"/>
+            <circle class="acf" cx="68" cy="25" r="3"/>
+            <text class="val" x="90" y="29.5" font-size="12">114 →</text>
+            <rect class="tile" x="60" y="45" width="50" height="30" rx="8"/>
+            <text class="val" x="85" y="65" font-size="15">114</text>
+            <path class="dim" d="M62 86 h46 M62 96 h30"/>
+            <path class="wave" d="M40 46 Q32 58 40 70"/>
+            <path class="wave late" d="M30 40 Q18 58 30 76"/>
+          </svg>
           <span class="via"><span lang="ro">prin notificare locală</span><span lang="en">via local notification</span></span>
           <h3><span lang="ro">Telefon</span><span lang="en">Phone</span></h3>
           <p lang="ro">CGM Glance preia valoarea din notificare, calculează trendul și Delta și actualizează widget-urile.</p>
           <p lang="en">CGM Glance picks the value from the notification, computes trend and Delta, and updates the widgets.</p>
         </li>
         <li>
+          <svg class="il" viewBox="0 0 170 116" aria-hidden="true">
+            <rect class="band-strap" x="64" y="0" width="42" height="116" rx="9"/>
+            <circle class="scr" cx="85" cy="58" r="40"/>
+            <text class="val" x="85" y="62" font-size="21">114 →</text>
+            <text class="sub" x="85" y="78" font-size="10">+2 mg/dL</text>
+            <path class="wave" d="M34 46 Q26 58 34 70"/>
+            <path class="wave late" d="M24 40 Q12 58 24 76"/>
+          </svg>
           <span class="via"><span lang="ro">prin Bluetooth</span><span lang="en">via Bluetooth</span></span>
           <h3><span lang="ro">Ceas</span><span lang="en">Watch</span></h3>
           <p lang="ro">Valoarea apare pe cadran, pe card și în aplicația de ceas, de exemplu <strong>114 → +2</strong>.</p>
@@ -440,11 +512,27 @@
         </li>
       </ol>
       <p class="not-on-path">
+        <svg class="cloud-off" viewBox="0 0 44 30" aria-hidden="true">
+          <path class="ln" d="M12 25 a8 8 0 0 1 1-16 a11 11 0 0 1 21 3 a6.5 6.5 0 0 1 -1 13 z"/>
+          <path class="strike" d="M6 27 L38 3"/>
+        </svg>
         <s><span lang="ro">Server / cloud</span><span lang="en">Server / cloud</span></s>
         <span lang="ro">Nu există pe traseu. Aplicația nici nu cere permisiunea de internet.</span>
         <span lang="en">Not on the path. The app does not even request the internet permission.</span>
       </p>
       <div class="airplane">
+        <svg class="il" viewBox="0 0 260 180" aria-hidden="true">
+          <path class="trail" d="M20 168 C 90 172, 150 150, 178 98"/>
+          <g transform="translate(140 22) rotate(45 36 36) scale(3)">
+            <path class="acf" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>
+          </g>
+          <rect class="scr" x="30" y="52" width="34" height="60" rx="7"/>
+          <text class="val" x="47" y="86" font-size="11">114</text>
+          <circle class="scr" cx="104" cy="118" r="19"/>
+          <text class="val" x="104" y="122" font-size="11">114</text>
+          <path class="wave" d="M70 96 Q78 100 80 108"/>
+          <path class="wave late" d="M72 86 Q88 92 90 106"/>
+        </svg>
         <h3 lang="ro">Mod avion + Bluetooth = funcționează.</h3>
         <h3 lang="en">Airplane mode + Bluetooth = still works.</h3>
         <p lang="ro">La subsol, în avion sau în străinătate fără roaming: cât timp telefonul primește citirea de la senzor, CGM Glance o trimite mai departe pe ceas. Se actualizează doar la fiecare citire nouă, fără bucle care consumă bateria.</p>
@@ -654,42 +742,42 @@
 
       <dl class="features">
         <div>
-          <dt><span lang="ro">100% privat și local</span><span lang="en">100% private and local</span></dt>
+          <dt><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><rect class="ln" x="5" y="11" width="14" height="10" rx="2"/><path class="ln" d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span lang="ro">100% privat și local</span><span lang="en">100% private and local</span></dt>
           <dd lang="ro">Aplicația nu solicită permisiunea <code>INTERNET</code>. Citirile nu părăsesc niciodată telefonul și ceasul tău.</dd>
           <dd lang="en">The app does not request the Android <code>INTERNET</code> permission. Your readings never leave your phone and watch.</dd>
         </div>
         <div>
-          <dt><span lang="ro">Consum minim de baterie</span><span lang="en">Minimal battery use</span></dt>
+          <dt><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><rect class="ln" x="3" y="8" width="16" height="9" rx="2"/><path class="ln" d="M22 11v3"/><rect class="acf" x="5.5" y="10.5" width="8" height="4" rx="1"/></svg><span lang="ro">Consum minim de baterie</span><span lang="en">Minimal battery use</span></dt>
           <dd lang="ro">Arhitectură bazată pe evenimente: se actualizează doar când aplicația oficială a senzorului postează o citire nouă. Fără bucle permanente.</dd>
           <dd lang="en">Event-driven: it updates only when the official sensor app posts a new reading. No polling loops.</dd>
         </div>
         <div>
-          <dt><span lang="ro">Delta numeric (+ / -)</span><span lang="en">Signed Delta (+ / -)</span></dt>
+          <dt><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path class="ln" d="M12 5 L20 19 H4 Z"/></svg><span lang="ro">Delta numeric (+ / -)</span><span lang="en">Signed Delta (+ / -)</span></dt>
           <dd lang="ro">Diferența semnată față de o citire anterioară, cu interval reglabil (5, 10, 15 sau 20 de minute, implicit 10), pe widget și pe ceas.</dd>
           <dd lang="en">The signed difference from an earlier reading, with a configurable window (5, 10, 15 or 20 minutes, default 10), on widgets and watch.</dd>
         </div>
         <div>
-          <dt><span lang="ro">Culori după interval</span><span lang="en">Range-colored readings</span></dt>
+          <dt><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3.5" fill="var(--low)"/><circle cx="12" cy="12" r="3.5" fill="var(--in-range)"/><circle cx="19" cy="12" r="3.5" fill="var(--high)"/></svg><span lang="ro">Culori după interval</span><span lang="en">Range-colored readings</span></dt>
           <dd lang="ro">Verde în țintă (de ex. 70–180 mg/dL), galben peste țintă, portocaliu/roșu sub țintă, ca să citești dintr-o privire.</dd>
           <dd lang="en">Green in range (e.g. 70–180 mg/dL), amber above, orange/red below, readable at a glance.</dd>
         </div>
         <div>
-          <dt><span lang="ro">LinX, Dexcom ONE+ și Ottai</span><span lang="en">LinX, Dexcom ONE+ and Ottai</span></dt>
+          <dt><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><circle class="ln" cx="12" cy="12" r="5"/><circle class="acf" cx="12" cy="12" r="1.8"/><path class="ln" d="M4.5 7a9 9 0 0 0 0 10 M19.5 7a9 9 0 0 1 0 10"/></svg><span lang="ro">LinX, Dexcom ONE+ și Ottai</span><span lang="en">LinX, Dexcom ONE+ and Ottai</span></dt>
           <dd lang="ro">Parser nativ pentru notificările celor trei aplicații oficiale, cu calcul local al săgeților de trend și al vechimii citirii.</dd>
           <dd lang="en">A native parser for all three official app notifications, with trend arrows and reading age computed locally.</dd>
         </div>
         <div>
-          <dt>Health Connect</dt>
+          <dt><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path class="ln" d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.500-7 10-7 10z"/></svg>Health Connect</dt>
           <dd lang="ro">Opțional, salvează citirile local în Android Health Connect pe telefonul tău, dacă vrei să le păstrezi.</dd>
           <dd lang="en">Optionally stores readings locally in Android Health Connect on your phone, if you want to keep them.</dd>
         </div>
         <div>
-          <dt><span lang="ro">Open source (GPL-3.0)</span><span lang="en">Open source (GPL-3.0)</span></dt>
+          <dt><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path class="ln" d="M9 7l-5 5 5 5 M15 7l5 5-5 5"/></svg><span lang="ro">Open source (GPL-3.0)</span><span lang="en">Open source (GPL-3.0)</span></dt>
           <dd lang="ro">Tot codul sursă este public și verificabil pe <a href="https://github.com/smakeru/CgmGlance" target="_blank" rel="noopener">GitHub</a>. Comunitatea poate contribui cu integrări și sugestii.</dd>
           <dd lang="en">The full source code is public and verifiable on <a href="https://github.com/smakeru/CgmGlance" target="_blank" rel="noopener">GitHub</a>. Contributions and feedback are welcome.</dd>
         </div>
         <div>
-          <dt><span lang="ro">Gratuit, fără reclame, fără cont</span><span lang="en">Free, no ads, no account</span></dt>
+          <dt><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><rect class="ln" x="4" y="10" width="16" height="10" rx="1.5"/><path class="ln" d="M12 10v10 M12 10c-2.500-5-7-3.500-4 0 M12 10c2.500-5 7-3.500 4 0"/></svg><span lang="ro">Gratuit, fără reclame, fără cont</span><span lang="en">Free, no ads, no account</span></dt>
           <dd lang="ro">Nicio reclamă, niciun serviciu de analitice și niciun cont de creat. Instalezi și folosești.</dd>
           <dd lang="en">No ads, no analytics service and no account to create. Install and use.</dd>
           <dd lang="ro">Dacă îți este utilă, poți <a href="https://ko-fi.com/vioreld" target="_blank" rel="noopener">susține voluntar dezvoltarea pe Ko-fi</a>. Aplicația rămâne gratuită pentru toată lumea.</dd>
