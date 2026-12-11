@@ -63,14 +63,16 @@ python scripts/publish_play.py --bump none --target both --upload alpha
   - Pista de testare internă în API: `internal`
   - Pista de testare închisă în API: `alpha`
   - Pista de producție în API: `production`
-  - Versiune curentă: `versionCode = 19` (`versionName = "1.6.0"`) pe `internal` și `production` (trimisă la examinare pe 2026-12-09, cu note de versiune); `alpha` a rămas pe `15`.
+  - Testare internă: `versionCode = 20` (`versionName = "1.6.1"`), încărcată pe 2026-12-11 (diagnostic Ottai ascuns implicit).
+  - Producție: `versionCode = 19` (`versionName = "1.6.0"`, trimisă la examinare pe 2026-12-09); `alpha` a rămas pe `15`.
   - `--bump` crește de acum automat și ultima cifră din `versionName`; un salt se face cu `--version-name`.
 - **Ceas Wear OS (`:wear:app` în `wear/app/build.gradle.kts`)**:
   - Are offset de `1_000_000` față de telefon pentru a nu se ciocni niciodată codurile de versiune.
   - Pista de testare internă în API: `wear:internal`
   - Pista de testare închisă `wear:alpha` nu a fost activată; scriptul o sare.
   - Pista de producție în API: `wear:production`
-  - Versiune curentă: `versionCode = 1_000_007` (`versionName = "1.2"`) pe `wear:internal`, `wear:beta` și `wear:production`.
+  - Testare internă: `versionCode = 1_000_008` (`versionName = "1.3"`), încărcată pe 2026-12-11. Complicațiile expiră la 20 de minute de la citire și reevaluează vechimea periodic (300 s), chiar fără citiri noi.
+  - `wear:beta` și `wear:production` rămân pe `versionCode = 1_000_007` (`versionName = "1.2"`).
 
 ---
 
