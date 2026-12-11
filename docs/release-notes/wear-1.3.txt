@@ -1,0 +1,6 @@
+<en-US>
+Watch complications now stop showing a glucose value after it becomes too old, matching the Tile’s freshness behavior.
+</en-US>
+<ro>
+Complicațiile de pe ceas nu mai afișează glicemia după ce valoarea devine prea veche, la fel ca Tile-ul.
+</ro>

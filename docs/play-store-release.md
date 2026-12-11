@@ -63,16 +63,15 @@ python scripts/publish_play.py --bump none --target both --upload alpha
   - Pista de testare internă în API: `internal`
   - Pista de testare închisă în API: `alpha`
   - Pista de producție în API: `production`
-  - Testare internă: `versionCode = 20` (`versionName = "1.6.1"`), încărcată pe 2026-12-11 (diagnostic Ottai ascuns implicit).
-  - Producție: `versionCode = 19` (`versionName = "1.6.0"`, trimisă la examinare pe 2026-12-09); `alpha` a rămas pe `15`.
+  - Testare internă și producție: `versionCode = 21` (`versionName = "1.6.2"`), trimisă pe 2026-12-11 (opțiunea „Fără senzor”, diagnostic Ottai ascuns implicit); `alpha` a rămas pe `15`.
   - `--bump` crește de acum automat și ultima cifră din `versionName`; un salt se face cu `--version-name`.
 - **Ceas Wear OS (`:wear:app` în `wear/app/build.gradle.kts`)**:
   - Are offset de `1_000_000` față de telefon pentru a nu se ciocni niciodată codurile de versiune.
   - Pista de testare internă în API: `wear:internal`
   - Pista de testare închisă `wear:alpha` nu a fost activată; scriptul o sare.
   - Pista de producție în API: `wear:production`
-  - Testare internă: `versionCode = 1_000_008` (`versionName = "1.3"`), încărcată pe 2026-12-11. Complicațiile expiră la 20 de minute de la citire și reevaluează vechimea periodic (300 s), chiar fără citiri noi.
-  - `wear:beta` și `wear:production` rămân pe `versionCode = 1_000_007` (`versionName = "1.2"`).
+  - Testare internă și producție: `versionCode = 1_000_008` (`versionName = "1.3"`), trimisă pe 2026-12-11. Complicațiile expiră la 20 de minute de la citire și reevaluează vechimea periodic (300 s), chiar fără citiri noi.
+  - `wear:beta` rămâne pe `versionCode = 1_000_007` (`versionName = "1.2"`).
 
 ---
 
@@ -115,6 +114,11 @@ dar cu `versionName` crescut (Ottai e un senzor nou) și cu note de versiune tri
 (`docs/release-notes/phone-1.6.0.txt`). În aceeași zi, prin API: descrierea completă din fișă
 (`en-US`, `ro`) menționează Ottai, iar câmpul *Website* indică `https://cgm-glance-play.web.app`
 în loc de GitHub.
+
+**2026-12-11 — „Fără senzor” și expirarea complicațiilor.** Telefon `1.6.2 (21)` și ceas
+`1.3 (1000008)` promovate din `internal` în producție, fără build nou, cu note de versiune prin API
+(`docs/release-notes/phone-1.6.2.txt`, `docs/release-notes/wear-1.3.txt`). Site-ul descrie opțiunea
+„Fără senzor” și are capturi de telefon regenerate din interfața curentă.
 
 ```powershell
 # Promovează în producție doar telefonul deja testat pe internal:

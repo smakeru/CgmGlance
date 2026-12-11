@@ -1,0 +1,8 @@
+<en-US>
+New “No sensor” option for breaks between sensors. It stops glucose forwarding, Health Connect export, and missing-reading warnings until you select a sensor again.
+The four source choices are now arranged in two clear rows.
+</en-US>
+<ro>
+Noua opțiune „Fără senzor” este utilă pentru pauzele dintre senzori. Oprește trimiterea glicemiei, exportul în Health Connect și avertizările de citiri lipsă până alegi din nou un senzor.
+Cele patru surse sunt acum așezate clar pe două rânduri.
+</ro>
