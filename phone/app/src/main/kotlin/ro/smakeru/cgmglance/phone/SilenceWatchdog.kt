@@ -91,8 +91,8 @@ class SilenceWatchdogReceiver : BroadcastReceiver() {
             }
         }
 
-        // Either way, keep watching.
-        SilenceWatchdog(context).arm()
+        // Either way, keep watching, unless the user has switched the sensor off.
+        if (status.health != PhoneHealth.SENSOR_OFF) SilenceWatchdog(context).arm()
     }
 
     private companion object {

@@ -112,7 +112,7 @@ class GlucoseWidgetProvider : AppWidgetProvider() {
                 val reading = snapshot.latest
                 val freshness = policy.evaluate(reading, clock)
                 val views = RemoteViews(appContext.packageName, R.layout.glucose_widget)
-                views.setTextViewText(R.id.widget_source, snapshot.source.label)
+                views.setTextViewText(R.id.widget_source, snapshot.source.displayLabel(localized))
                 views.setTextViewText(R.id.widget_unit, unit.label)
                 val value =
                     if (reading != null && freshness != ReadingFreshness.NO_DATA) {
@@ -235,8 +235,13 @@ class GlucoseWidgetProvider : AppWidgetProvider() {
             val packages =
                 when (source) {
                     GlucoseSource.LINX -> listOf("com.microtech.aidexx.mgdl", "com.microtech.aidexx")
+
                     GlucoseSource.DEXCOM_ONE_PLUS -> listOf("com.dexcom.d1plus")
+
                     GlucoseSource.OTTAI -> listOf("com.ottai.seas")
+
+                    // No vendor app to open: the tap leads to this app's own screen.
+                    GlucoseSource.NONE -> emptyList()
                 }
             val launch =
                 packages.firstNotNullOfOrNull { context.packageManager.getLaunchIntentForPackage(it) }

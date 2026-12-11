@@ -83,8 +83,8 @@ class CgmGlanceApplication : Application() {
         watchdog = SilenceWatchdog(this)
         capture = SensorCapture(this).apply { setEnabled(preferences.loadCaptureEnabled()) }
 
-        // A reboot into a broken state must still report silence.
-        watchdog.arm()
+        // A reboot into a broken state must still report silence, unless there is no sensor.
+        armWatchdogForSelection()
         LinxProviderBus.sink = LinxSink()
         DexcomProviderBus.sink = DexcomSink()
         OttaiProviderBus.sink = OttaiSink()
@@ -109,7 +109,7 @@ class CgmGlanceApplication : Application() {
             // Changing selection is not a new reading and must not reset freshness or the
             // Health Connect cadence. A pending warning belongs to the previous selection.
             notifier.clear()
-            watchdog.arm()
+            armWatchdogForSelection()
             sendOutcome(outcome)
         }
         GlucoseWidgetProvider.refresh(this)
@@ -132,6 +132,11 @@ class CgmGlanceApplication : Application() {
         preferences.saveCaptureEnabled(enabled)
         capture.setEnabled(enabled)
         if (enabled) LinxNotificationListenerService.replayActive()
+    }
+
+    /** With no sensor chosen, silence is expected and must not raise a warning. */
+    private fun armWatchdogForSelection() {
+        if (sources.snapshot().source.isSensor) watchdog.arm() else watchdog.disarm()
     }
 
     /** Read-only view for home-screen widgets; inspecting Dexcom never selects it for the watch. */

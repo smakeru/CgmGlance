@@ -60,6 +60,10 @@
     <string name="settings_title">Setări</string>
     <string name="settings_source_title">Sursa pentru ceas și Health Connect</string>
     <string name="settings_source_data_note">Preluăm doar glicemia · trend calculat de CGM Glance</string>
+    <string name="settings_source_none_note">Între senzori · nu se citește nimic, fără avertizări</string>
+    <string name="source_none">Fără senzor</string>
+    <string name="health_sensor_off_title">Niciun senzor selectat</string>
+    <string name="health_sensor_off_body">Citirea e oprită: nu se trimite nimic la ceas sau în Health Connect și nu primești avertizări că lipsesc citirile. Ceasul arată -- după ce expiră ultima valoare. Alege din nou senzorul când pui unul nou.</string>
     <string name="settings_source_note">LinX este selectat implicit și are prioritate când rulează ambii senzori. Sursa nu se schimbă automat. Selectează aici Dexcom ONE+ sau Ottai când ești gata. Istoricele rămân separate. Dacă noua sursă nu are încă o citire, ceasul păstrează valoarea anterioară cu vârsta ei originală până sosește una.</string>
     <string name="settings_dexcom_note">Activează Quick Glance în Dexcom ONE+ și acordă acces la notificări singurei intrări CGM Glance (comună cu LinX). Glicemia trebuie să aibă unitatea explicită; notificările ambigue sunt refuzate.</string>
     <string name="settings_subtitle">Folosit doar pentru culoare și formulare. Aplicația nu alertează niciodată pe baza acestor valori — alarmele rămân la aplicația oficială.</string>

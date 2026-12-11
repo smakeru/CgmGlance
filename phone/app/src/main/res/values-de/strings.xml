@@ -55,6 +55,10 @@
     <string name="settings_title">Einstellungen</string>
     <string name="settings_source_title">Quelle für Uhr und Health Connect</string>
     <string name="settings_source_data_note">Nur Glukose · Trend von CGM Glance berechnet</string>
+    <string name="settings_source_none_note">Zwischen Sensoren · nichts wird gelesen, keine Warnungen</string>
+    <string name="source_none">Kein Sensor</string>
+    <string name="health_sensor_off_title">Kein Sensor gewählt</string>
+    <string name="health_sensor_off_body">Das Auslesen ist aus: Nichts wird an die Uhr oder Health Connect gesendet, und du erhältst keine Warnungen über fehlende Messwerte. Die Uhr zeigt --, sobald der letzte Wert abläuft. Wähle deinen Sensor wieder, wenn du einen neuen setzt.</string>
     <string name="settings_source_note">LinX ist standardmäßig gewählt und hat Vorrang, wenn beide Sensoren laufen. Die Quelle wechselt nie automatisch. Wähle hier Dexcom ONE+ oder Ottai, wenn du so weit bist. Die Verläufe bleiben getrennt. Hat die neue Quelle noch keinen Messwert, behält die Uhr den vorherigen Wert mit seinem ursprünglichen Alter, bis einer eintrifft.</string>
     <string name="settings_dexcom_note">Aktiviere „Quick Glance“ in Dexcom ONE+ und erteile dem einzigen Eintrag „CGM Glance“ (gemeinsam mit LinX) den Benachrichtigungszugriff. Der Glukosewert muss eine ausdrückliche Einheit enthalten; mehrdeutige Benachrichtigungen werden abgelehnt.</string>
     <string name="settings_subtitle">Wird nur für Farbe und Formulierung verwendet. Diese App warnt nie anhand dieser Werte — Alarme bleiben Sache der offiziellen App.</string>

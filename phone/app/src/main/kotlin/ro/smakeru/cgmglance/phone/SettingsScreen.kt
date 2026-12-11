@@ -127,10 +127,12 @@ fun SettingsScreen(
             FilterChip(
                 selected = source == candidate,
                 onClick = { source = candidate },
-                label = { Text(candidate.label) },
+                label = { Text(sourceLabel(candidate)) },
             )
             Text(
-                stringResource(R.string.settings_source_data_note),
+                stringResource(
+                    if (candidate.isSensor) R.string.settings_source_data_note else R.string.settings_source_none_note,
+                ),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

@@ -40,6 +40,17 @@ class PhoneGlucoseSourcesTest {
     }
 
     @Test
+    fun `no sensor forwards nothing and keeps the histories for later`() {
+        record(linx, 140)
+        val switched = assertNotNull(sources.select(GlucoseSource.NONE))
+        assertNull(switched.payload)
+        assertNull(record(linx, 150, 60_000))
+        assertNull(sources.snapshot().latest)
+        assertEquals(150, repositories.getValue(linx).latest?.mgdl)
+        assertEquals(listOf(linx, dexcom, GlucoseSource.OTTAI), GlucoseSource.sensors)
+    }
+
+    @Test
     fun `Dexcom arriving first cannot replace default LinX`() {
         assertNull(record(dexcom, 230))
         assertEquals(linx, sources.snapshot().source)

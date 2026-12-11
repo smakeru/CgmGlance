@@ -55,7 +55,7 @@ class NotificationAccessTest {
 
     @Test
     fun `without shared access either selected source reports missing permission`() {
-        for (source in GlucoseSource.entries) {
+        for (source in GlucoseSource.sensors) {
             sources.select(source)
             assertFalse(status.isNotificationAccessGranted())
             assertEquals(PhoneHealth.NO_PERMISSION, status.snapshot(WatchLink.UNREACHABLE).health)
@@ -65,7 +65,7 @@ class NotificationAccessTest {
     @Test
     fun `one grant covers both sources and waiting is yellow not a permission error`() {
         shadowOf(manager).setNotificationListenerAccessGranted(component, true)
-        for (source in GlucoseSource.entries) {
+        for (source in GlucoseSource.sensors) {
             sources.select(source)
             val snapshot = status.snapshot(WatchLink.UNREACHABLE)
             assertTrue(snapshot.permissionGranted)
@@ -78,7 +78,7 @@ class NotificationAccessTest {
     @Test
     fun `fresh selected readings with an absent watch stay yellow with only one grant`() {
         shadowOf(manager).setNotificationListenerAccessGranted(component, true)
-        for (source in GlucoseSource.entries) {
+        for (source in GlucoseSource.sensors) {
             sources.record(source, requireNotNull(GlucoseReading.create(123, now)), false)
             sources.select(source)
             val snapshot = status.snapshot(WatchLink.UNREACHABLE)
@@ -101,7 +101,7 @@ class NotificationAccessTest {
         shadowOf(manager).setNotificationListenerAccessGranted(component, true)
         assertTrue(status.isNotificationAccessGranted())
         shadowOf(manager).setNotificationListenerAccessGranted(component, false)
-        for (source in GlucoseSource.entries) {
+        for (source in GlucoseSource.sensors) {
             sources.select(source)
             assertEquals(PhoneHealth.NO_PERMISSION, status.snapshot(WatchLink.CONNECTED).health)
         }
@@ -118,7 +118,7 @@ class NotificationAccessTest {
             "enabled_notification_listeners",
             "other.app/.Reader:${component.flattenToShortString()}",
         )
-        for (source in GlucoseSource.entries) {
+        for (source in GlucoseSource.sensors) {
             sources.select(source)
             assertTrue(status.isNotificationAccessGranted())
             assertEquals(PhoneHealth.WAITING_FOR_FIRST_READING, status.snapshot(WatchLink.UNREACHABLE).health)

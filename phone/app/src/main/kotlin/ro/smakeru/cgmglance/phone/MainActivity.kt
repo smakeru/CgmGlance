@@ -279,7 +279,7 @@ private fun StatusScreen(
             Text(text = stringResource(R.string.details_heading), style = MaterialTheme.typography.titleMedium)
             Spacer(Modifier.height(8.dp))
 
-            DetailRow(stringResource(R.string.detail_source), status.source.label)
+            DetailRow(stringResource(R.string.detail_source), sourceLabel(status.source))
             DetailRow(
                 stringResource(R.string.detail_permission),
                 stringResource(if (status.permissionGranted) R.string.value_granted else R.string.value_not_granted),
@@ -342,41 +342,23 @@ private fun QuickSettingsCard(
                 color = COLOR_QUICK_SETTINGS_TEXT,
             )
             Spacer(Modifier.height(10.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                GlucoseSource.entries.forEach { candidate ->
-                    val selected = candidate == selectedSource
-                    Surface(
-                        onClick = { onSelectSource(candidate) },
-                        modifier = Modifier.weight(1f),
-                        shape = RoundedCornerShape(20.dp),
-                        color = if (selected) COLOR_BRAND_TEAL else Color.White,
-                        border = if (selected) null else BorderStroke(1.dp, COLOR_BRAND_TEAL),
+            // Two per row: four names in one row shrank "Dexcom ONE+" and "No sensor" too far.
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                GlucoseSource.entries.chunked(SOURCES_PER_ROW).forEach { rowSources ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        Box(
-                            contentAlignment = Alignment.Center,
-                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 10.dp),
-                        ) {
-                            // Three sources share one row: a long name shrinks to fit rather
-                            // than being cut ("Dexcom ONE+" lost its "ONE+" on a 6.7" phone).
-                            BasicText(
-                                text = candidate.label,
-                                style =
-                                    MaterialTheme.typography.labelLarge.copy(
-                                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                                        color = if (selected) Color.White else COLOR_BRAND_TEAL,
-                                        textAlign = TextAlign.Center,
-                                    ),
-                                maxLines = 1,
-                                autoSize =
-                                    TextAutoSize.StepBased(
-                                        minFontSize = 10.sp,
-                                        maxFontSize = MaterialTheme.typography.labelLarge.fontSize,
-                                    ),
+                        rowSources.forEach { candidate ->
+                            SourceChip(
+                                label = sourceLabel(candidate),
+                                selected = candidate == selectedSource,
+                                onClick = { onSelectSource(candidate) },
+                                modifier = Modifier.weight(1f),
                             )
                         }
+                        // An odd last source keeps the width of its neighbours above.
+                        repeat(SOURCES_PER_ROW - rowSources.size) { Spacer(Modifier.weight(1f)) }
                     }
                 }
             }
@@ -414,6 +396,46 @@ private fun QuickSettingsCard(
         }
     }
 }
+
+@Composable
+private fun SourceChip(
+    label: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Surface(
+        onClick = onClick,
+        modifier = modifier,
+        shape = RoundedCornerShape(20.dp),
+        color = if (selected) COLOR_BRAND_TEAL else Color.White,
+        border = if (selected) null else BorderStroke(1.dp, COLOR_BRAND_TEAL),
+    ) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier.padding(horizontal = 6.dp, vertical = 10.dp),
+        ) {
+            // A long name still shrinks to fit rather than being cut on a narrow phone.
+            BasicText(
+                text = label,
+                style =
+                    MaterialTheme.typography.labelLarge.copy(
+                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                        color = if (selected) Color.White else COLOR_BRAND_TEAL,
+                        textAlign = TextAlign.Center,
+                    ),
+                maxLines = 1,
+                autoSize =
+                    TextAutoSize.StepBased(
+                        minFontSize = 10.sp,
+                        maxFontSize = MaterialTheme.typography.labelLarge.fontSize,
+                    ),
+            )
+        }
+    }
+}
+
+private const val SOURCES_PER_ROW = 2
 
 @Composable
 private fun HealthCard(
@@ -597,6 +619,7 @@ private fun DetailRow(
 private fun textsFor(health: PhoneHealth): Pair<Int, Int> =
     when (health) {
         PhoneHealth.OK -> R.string.health_ok_title to R.string.health_ok_body
+        PhoneHealth.SENSOR_OFF -> R.string.health_sensor_off_title to R.string.health_sensor_off_body
         PhoneHealth.NO_PERMISSION -> R.string.health_no_permission_title to R.string.health_no_permission_body
         PhoneHealth.WAITING_FOR_FIRST_READING -> R.string.health_waiting_title to R.string.health_waiting_body
         PhoneHealth.NOT_RECEIVING -> R.string.health_not_receiving_title to R.string.health_not_receiving_body
@@ -607,6 +630,9 @@ private fun textsFor(health: PhoneHealth): Pair<Int, Int> =
 internal fun colorFor(health: PhoneHealth): Color =
     when (health) {
         PhoneHealth.OK -> COLOR_OK
+
+        // Grey: a choice, not a problem.
+        PhoneHealth.SENSOR_OFF -> COLOR_NEUTRAL
 
         PhoneHealth.WAITING_FOR_FIRST_READING, PhoneHealth.WATCH_UNREACHABLE -> COLOR_ATTENTION
 

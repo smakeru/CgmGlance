@@ -59,6 +59,10 @@
     <string name="settings_title">Paramètres</string>
     <string name="settings_source_title">Source pour la montre et Health Connect</string>
     <string name="settings_source_data_note">Glycémie uniquement · tendance calculée par CGM Glance</string>
+    <string name="settings_source_none_note">Entre deux capteurs · aucune lecture, aucun avertissement</string>
+    <string name="source_none">Aucun capteur</string>
+    <string name="health_sensor_off_title">Aucun capteur sélectionné</string>
+    <string name="health_sensor_off_body">La lecture est désactivée : rien n’est envoyé à la montre ni à Health Connect, et vous ne recevez aucun avertissement de mesures manquantes. La montre affiche -- dès que la dernière valeur expire. Choisissez à nouveau votre capteur quand vous en posez un nouveau.</string>
     <string name="settings_source_note">LinX est sélectionné par défaut et a la priorité lorsque les deux capteurs fonctionnent. La source ne change jamais automatiquement. Sélectionnez Dexcom ONE+ ou Ottai ici quand vous êtes prêt. Les historiques restent séparés. Si la nouvelle source n’a pas encore de mesure, la montre conserve la valeur précédente avec son âge d’origine jusqu’à ce qu’une mesure arrive.</string>
     <string name="settings_dexcom_note">Activez « Quick Glance » dans Dexcom ONE+ et accordez l’accès aux notifications à l’unique entrée « CGM Glance » (partagée avec LinX). La glycémie doit comporter une unité explicite ; les notifications ambiguës sont refusées.</string>
     <string name="settings_subtitle">Utilisé uniquement pour la couleur et la formulation. Cette application n’alerte jamais sur ces valeurs — les alarmes restent du ressort de l’application officielle.</string>

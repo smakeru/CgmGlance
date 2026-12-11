@@ -124,4 +124,19 @@ class PhoneStatusTest {
         assertEquals(true, onFallback.needsAttention)
         assertEquals(false, status().needsAttention)
     }
+
+    @Test
+    fun `no sensor is a choice that outranks every warning`() {
+        // Between sensors there is nothing to read; silence, a revoked permission or an absent
+        // watch must not turn the card red or wake the watchdog.
+        val off =
+            status(
+                permissionGranted = false,
+                lastReading = null,
+                freshness = ReadingFreshness.NO_DATA,
+                watchLink = WatchLink.NO_COMPATIBLE_APP,
+            ).copy(source = GlucoseSource.NONE)
+
+        assertEquals(PhoneHealth.SENSOR_OFF, off.health)
+    }
 }

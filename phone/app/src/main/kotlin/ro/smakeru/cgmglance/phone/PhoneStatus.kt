@@ -14,6 +14,9 @@ enum class PhoneHealth {
     /** Reading glucose and the watch has it. */
     OK,
 
+    /** The user chose no sensor. Not a problem: nothing is read, sent or warned about. */
+    SENSOR_OFF,
+
     /** Notification access was never granted, or the system took it back. */
     NO_PERMISSION,
 
@@ -95,6 +98,12 @@ data class PhoneStatus(
     val health: PhoneHealth
         get() =
             when {
+                // A deliberate choice outranks everything: with no sensor there is no
+                // permission, silence or watch link worth worrying about.
+                !source.isSensor -> {
+                    PhoneHealth.SENSOR_OFF
+                }
+
                 !permissionGranted -> {
                     PhoneHealth.NO_PERMISSION
                 }
