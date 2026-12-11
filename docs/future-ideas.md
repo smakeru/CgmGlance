@@ -72,4 +72,38 @@ Acest document păstrează ideile și oportunitățile de dezvoltare identificat
   * Opțiune *„Implicit sistem (System default)”* + alegere manuală a limbii dorite direct din Setările CGM Glance, independent de limba generală a telefonului.
   * Aplicarea limbii selectate atât în interfața aplicației de telefon și în widget-uri, cât și sincronizarea preferinței către aplicația de ceas (Wear OS).
 
+---
+
+## 9. Tile pe Ceas cu Mini-Grafic
+* **Concept:** Adăugarea unui al doilea Tile (sau extinderea celui existent) care afișează, sub valoarea mare, săgeata și Delta, un mini-grafic al glicemiei pe ultimele 2–4 ore.
+* **Detalii tehnice:**
+  * Desenarea graficului într-un `Bitmap` mic (`~400×160 px`, format `RGB_565`) folosind `Canvas` nativ Android, pentru a rămâne sub limita IPC a Wear OS Tiles (`TransactionTooLargeException`).
+  * Liniile de prag colorate din `prefs.thresholds` și puncte colorate după interval (`GlucoseRangePalette`).
+  * Necesită un mic buffer de istoric pe ceas (în `WatchGlucoseStore` sau un fișier dedicat) + opțional trimiterea ultimelor N citiri din `ReadingHistoryStore` la reconectarea ceasului.
+  * `resourcesVersion` legat de `reading.timestamp` ca sistemul Wear OS să nu păstreze graficul vechi în cache.
+  * **Refresh la swipe:** implementarea `onRecentInteractionEventsAsync` pe `TileInteractionEvent.ENTER` pentru reîmprospătarea imediată a vechimii citirii când utilizatorul intră pe Tile.
+
+---
+
+## 10. Îmbunătățiri la Citirea Senzorilor Existenți (LinX, Dexcom ONE+, Ottai)
+* **Filtrarea notificărilor repostate cu aceeași valoare (în special Dexcom ONE+):**
+  * Aplicațiile oficiale actualizează uneori notificarea ongoing doar pentru a schimba textul de stare sau vechimea fără a exista o citire nouă de la senzor, ceea ce poate face o valoare veche să pară proaspătă prin `postTime`.
+  * Se poate ține cont de intervalul senzorului (`5 min` la Dexcom) pentru a ignora actualizările intermediare cu aceeași valoare.
+* **Validarea ratei fiziologice de schimbare (plasă de siguranță):**
+  * Verificarea diferenței față de citirea anterioară raportată la timpul scurs (`|mgdl - prevMgdl| / elapsedMinutes`), respingând salturile fiziologic imposibile (ex. `> 10 mg/dL/min` în mod normal) dacă un parser ar prinde vreodată un număr parazit.
+* **Broadcast Dexcom (opțional, pentru utilizatori BYODA):**
+  * Ascultarea broadcast-urilor locale Dexcom (`glucoseValues` cu `timestamp`, `glucoseValue`, `trendArrow`), utile pentru versiunile Dexcom modificate (BYODA), nu pentru aplicația oficială din Play Store.
+
+---
+
+## 11. Senzori Noi de Evaluat
+Senzori ale căror aplicații oficiale postează notificări cu glicemia (necesită captură completă `SensorCapture` pentru a valida ID-urile de unitate și cazurile de eroare, conform regulilor stricte din CGM Glance):
+* **SinoCare iCan** (`com.sinocare.ican.health.*`, interval 3 min, `app:id/new_blood_tv`).
+* **AideX** (`com.microtechmd.cgms.*`, familie Microtech ca LinX, `app:id/tv_glucose`).
+* **DiaExpert** (`com.microtech.aidexx.diaexport.*`, familie AiDEX X, ~1 min).
+* **CareSense Air** (`com.isens.csair`, interval 5 min, `ongoing`).
+* **Medtronic MiniMed Mobile** (`com.medtronic.diabetes.minimedmobile.*`, interval 5 min).
+* **Signos** (`com.signos.core`, text simplu în `android.text`, de ignorat notificarea secundară `Reconnecting ...`).
+* **Dexcom G7** (`com.dexcom.g7.*` — folosește aceleași ID-uri `glucose_value_text` ca Dexcom ONE+).
+
 
