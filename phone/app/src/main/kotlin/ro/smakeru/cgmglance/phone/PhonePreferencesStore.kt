@@ -126,8 +126,16 @@ class PhonePreferencesStore(
         prefs.edit().putBoolean(KEY_CAPTURE_ENABLED, enabled).commit()
     }
 
+    /** Persisted so a restart cannot turn the repair into a loop; see [ListenerRepairPolicy]. */
+    fun loadLastListenerRepairMillis(): Long? = prefs.getLong(KEY_LAST_LISTENER_REPAIR, 0L).takeIf { it > 0L }
+
+    fun saveLastListenerRepairMillis(millis: Long) {
+        prefs.edit().putLong(KEY_LAST_LISTENER_REPAIR, millis).apply()
+    }
+
     private companion object {
         const val FILE_NAME = "cgm_glance_prefs"
+        const val KEY_LAST_LISTENER_REPAIR = "lastListenerRepairMillis"
         const val KEY_CAPTURE_ENABLED = "sensorCaptureEnabled"
         const val KEY_DELTA_INTERVAL_MINUTES = "deltaIntervalMinutes"
         const val KEY_LAST_HEALTH_WRITE = "lastHealthWriteMillis"

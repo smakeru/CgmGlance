@@ -177,6 +177,19 @@ class PhoneGlucoseSourcesTest {
     }
 
     @Test
+    fun `rejected notification texts are bounded and cleared by the next reading`() {
+        val long = "x".repeat(200)
+        sources.recordFailure(linx, "NO_VALUE_FOUND", listOf(" a\n b ", "", "a b", long) + List(20) { "t$it" })
+        val seen = sources.snapshot().parseFailureSeen
+        assertEquals(PhoneGlucoseSources.MAX_SEEN_ENTRIES, seen.size)
+        assertEquals("a b", seen[0])
+        assertEquals(PhoneGlucoseSources.MAX_SEEN_LENGTH, seen[1].length)
+        assertEquals(emptyList(), sources.snapshot(dexcom).parseFailureSeen)
+        record(linx, 140)
+        assertEquals(emptyList(), sources.snapshot().parseFailureSeen)
+    }
+
+    @Test
     fun `restored histories stay isolated and retain the selected source`() {
         val persisted =
             GlucoseSource.entries.associateWith { source ->

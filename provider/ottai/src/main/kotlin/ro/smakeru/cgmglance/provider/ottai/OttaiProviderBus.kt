@@ -11,7 +11,14 @@ interface OttaiReadingSink {
         usedFallback: Boolean,
     )
 
-    fun onParseFailure(reason: OttaiParseFailure) = Unit
+    /**
+     * [seen] is what the rejected notification showed. It is raw vendor text, for the on-screen
+     * diagnostic only: keep it in memory, never log, store or export it.
+     */
+    fun onParseFailure(
+        reason: OttaiParseFailure,
+        seen: List<String>,
+    ) = Unit
 }
 
 /** Connects the platform-created service to phone wiring, independently of the other providers. */

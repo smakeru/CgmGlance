@@ -11,7 +11,14 @@ interface DexcomReadingSink {
         usedFallback: Boolean,
     )
 
-    fun onParseFailure(reason: DexcomParseFailure) = Unit
+    /**
+     * [seen] is what the rejected notification showed. It is raw vendor text, for the on-screen
+     * diagnostic only: keep it in memory, never log, store or export it.
+     */
+    fun onParseFailure(
+        reason: DexcomParseFailure,
+        seen: List<String>,
+    ) = Unit
 }
 
 /** Connects the platform-created service to phone wiring, independently of Linx. */

@@ -24,16 +24,21 @@ class OttaiNotificationReader(
         val notification = sbn.notification ?: return
         if (notification.flags and Notification.FLAG_ONGOING_EVENT == 0) return
         if (notification.flags and Notification.FLAG_GROUP_SUMMARY != 0) return
+        // Shown on the status screen when the notification is rejected; never logged.
+        var seen = emptyList<String>()
         val result =
             try {
                 val extras = notification.extras
+                val title = extras?.getCharSequence(Notification.EXTRA_TITLE)?.toString()
+                val text = extras?.getCharSequence(Notification.EXTRA_TEXT)?.toString()
+                val views = notification.contentView?.let { extractor.extract(it, sbn.packageName) }.orEmpty()
+                val bigViews = notification.bigContentView?.let { extractor.extract(it, sbn.packageName) }.orEmpty()
+                seen = listOfNotNull(title, text) + (views + bigViews).map { "${it.id ?: "?"}: ${it.text}" }
                 parser.parse(
-                    title = extras?.getCharSequence(Notification.EXTRA_TITLE)?.toString(),
-                    text = extras?.getCharSequence(Notification.EXTRA_TEXT)?.toString(),
-                    contentViews =
-                        notification.contentView?.let { extractor.extract(it, sbn.packageName) }.orEmpty(),
-                    bigContentViews =
-                        notification.bigContentView?.let { extractor.extract(it, sbn.packageName) }.orEmpty(),
+                    title = title,
+                    text = text,
+                    contentViews = views,
+                    bigContentViews = bigViews,
                     // System posting time; the parser may only move it earlier, never later.
                     postTimeMillis = sbn.postTime,
                 )
@@ -48,7 +53,7 @@ class OttaiNotificationReader(
 
             is OttaiParseResult.Failure -> {
                 Log.w(TAG, "parse failed: ${result.reason}")
-                OttaiProviderBus.sink?.onParseFailure(result.reason)
+                OttaiProviderBus.sink?.onParseFailure(result.reason, seen)
             }
         }
     }

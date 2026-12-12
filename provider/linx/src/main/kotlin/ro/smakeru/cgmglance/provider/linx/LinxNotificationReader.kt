@@ -49,7 +49,7 @@ class LinxNotificationReader(
 
             is LinxParseResult.Failure -> {
                 Log.w(TAG, "parse failed: ${result.reason}, views=${views.size}")
-                LinxProviderBus.sink?.onParseFailure(result.reason)
+                LinxProviderBus.sink?.onParseFailure(result.reason, views.map { "${it.id ?: "?"}: ${it.text}" })
             }
         }
     }

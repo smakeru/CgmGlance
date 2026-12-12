@@ -11,8 +11,16 @@ interface LinxReadingSink {
         usedFallback: Boolean,
     )
 
-    /** Reported for the diagnostics screen. Never surfaced to the watch. */
-    fun onParseFailure(reason: LinxParseFailure) = Unit
+    /**
+     * Reported for the diagnostics screen. Never surfaced to the watch.
+     *
+     * [seen] is what the rejected notification showed. It is raw vendor text, for the on-screen
+     * diagnostic only: keep it in memory, never log, store or export it.
+     */
+    fun onParseFailure(
+        reason: LinxParseFailure,
+        seen: List<String>,
+    ) = Unit
 }
 
 /**

@@ -23,6 +23,8 @@ class DexcomNotificationReader(
         // Samsung adds a summary and Dexcom posts a separate foreground-service notice. Neither
         // is a glucose update; reporting their missing units would overwrite useful diagnostics.
         if (notification.flags and Notification.FLAG_GROUP_SUMMARY != 0) return
+        // Shown on the status screen when the notification is rejected; never logged.
+        var seen = emptyList<String>()
         val result =
             try {
                 val extras = notification.extras
@@ -36,19 +38,14 @@ class DexcomNotificationReader(
                 }
                 // Inspect BOTH custom forms even when extras parse: an error/stale value in the
                 // expanded form must not be bypassed by an apparently valid collapsed/extra value.
+                val bigViews = notification.bigContentView?.let { extractor.extract(it, sbn.packageName) }.orEmpty()
+                val views = notification.contentView?.let { extractor.extract(it, sbn.packageName) }.orEmpty()
+                seen = listOfNotNull(title, text) + (views + bigViews).map { "${it.id ?: "?"}: ${it.text}" }
                 parser.parse(
                     title = title,
                     text = text,
-                    bigContentViews =
-                        notification.bigContentView
-                            ?.let {
-                                extractor.extract(it, sbn.packageName)
-                            }.orEmpty(),
-                    contentViews =
-                        notification.contentView
-                            ?.let {
-                                extractor.extract(it, sbn.packageName)
-                            }.orEmpty(),
+                    bigContentViews = bigViews,
+                    contentViews = views,
                     // System posting time, never a displayed clock or Notification.when.
                     // A repost may make an old value appear fresh: this is NOT a guaranteed
                     // sensor timestamp. Real captures/device testing are needed to assess it.
@@ -65,7 +62,7 @@ class DexcomNotificationReader(
 
             is DexcomParseResult.Failure -> {
                 Log.w(TAG, "parse failed: ${result.reason}")
-                DexcomProviderBus.sink?.onParseFailure(result.reason)
+                DexcomProviderBus.sink?.onParseFailure(result.reason, seen)
             }
         }
     }

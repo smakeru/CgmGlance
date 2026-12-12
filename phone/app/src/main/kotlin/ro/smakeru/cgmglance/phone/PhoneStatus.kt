@@ -94,6 +94,8 @@ data class PhoneStatus(
     val healthExport: HealthExportStatus = HealthExportStatus(HealthExportState.UNAVAILABLE),
     val source: GlucoseSource = GlucoseSource.LINX,
     val parseFailure: String? = null,
+    /** Texts of the rejected notification, so a changed vendor layout can be read off the screen. */
+    val parseFailureSeen: List<String> = emptyList(),
 ) {
     val health: PhoneHealth
         get() =

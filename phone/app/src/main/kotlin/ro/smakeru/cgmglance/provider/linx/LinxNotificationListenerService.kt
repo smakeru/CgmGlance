@@ -1,6 +1,8 @@
 package ro.smakeru.cgmglance.provider.linx
 
 import android.content.ComponentName
+import android.content.Context
+import android.content.pm.PackageManager
 import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
 import android.util.Log
@@ -69,6 +71,48 @@ class LinxNotificationListenerService : NotificationListenerService() {
         /** Re-reads what is on screen now; a no-op while notification access is not granted. */
         fun replayActive() {
             connected?.replay()
+        }
+
+        /**
+         * Makes the system bind this listener again while notification access stays granted.
+         *
+         * [requestRebind] alone only undoes an earlier unbind request; it does nothing for a
+         * binding Android dropped or left dead. Switching the component off and on again is what
+         * makes the system notice it, and the grant is kept because it belongs to the component
+         * name, not to its enabled state.
+         */
+        fun forceRebind(context: Context) {
+            val component = ComponentName(context, LinxNotificationListenerService::class.java)
+            try {
+                context.packageManager.setComponentEnabledSetting(
+                    component,
+                    PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+                    PackageManager.DONT_KILL_APP,
+                )
+            } catch (e: RuntimeException) {
+                Log.w(TAG, "could not switch the listener off: ${e.javaClass.simpleName}")
+            } finally {
+                // Never leave it off: a disabled listener reads nothing and survives restarts.
+                ensureEnabled(context)
+            }
+            runCatching { requestRebind(component) }
+        }
+
+        /** Undoes a [forceRebind] that was cut short; called on every process start. */
+        fun ensureEnabled(context: Context) {
+            val component = ComponentName(context, LinxNotificationListenerService::class.java)
+            runCatching {
+                val packages = context.packageManager
+                if (packages.getComponentEnabledSetting(component) ==
+                    PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+                ) {
+                    packages.setComponentEnabledSetting(
+                        component,
+                        PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
+                        PackageManager.DONT_KILL_APP,
+                    )
+                }
+            }.onFailure { Log.w(TAG, "could not switch the listener on: ${it.javaClass.simpleName}") }
         }
     }
 }

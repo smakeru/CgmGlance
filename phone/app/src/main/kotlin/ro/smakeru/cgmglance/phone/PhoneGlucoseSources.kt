@@ -18,7 +18,13 @@ class PhoneGlucoseSources(
 ) {
     private var selected = initialSource
     private val fallback = mutableMapOf<GlucoseSource, Boolean>()
-    private val failures = mutableMapOf<GlucoseSource, String>()
+    private val failures = mutableMapOf<GlucoseSource, Failure>()
+
+    /** Memory only: [seen] is raw vendor text and must not outlive the process. */
+    private class Failure(
+        val reason: String,
+        val seen: List<String>,
+    )
 
     init {
         require(GlucoseSource.entries.all { it in repositories })
@@ -31,6 +37,8 @@ class PhoneGlucoseSources(
         val trend: TrendArrow,
         val parseFailure: String?,
         val delta: GlucoseDelta? = null,
+        /** What the rejected notification showed, trimmed for the status screen. */
+        val parseFailureSeen: List<String> = emptyList(),
     )
 
     /** A fixed-source widget may inspect the background feed without changing the watch source. */
@@ -43,17 +51,27 @@ class PhoneGlucoseSources(
             repository.latest,
             fallback[actual] ?: false,
             repository.trend,
-            failures[actual],
+            failures[actual]?.reason,
             repository.delta,
+            failures[actual]?.seen.orEmpty(),
         )
     }
 
+    /** [seen] is bounded here so a busy notification cannot flood the status screen. */
     @Synchronized
     fun recordFailure(
         source: GlucoseSource,
         reason: String,
+        seen: List<String> = emptyList(),
     ) {
-        failures[source] = reason
+        val shown =
+            seen
+                .map { it.replace(Regex("\\s+"), " ").trim() }
+                .filter { it.isNotEmpty() }
+                .distinct()
+                .take(MAX_SEEN_ENTRIES)
+                .map { if (it.length > MAX_SEEN_LENGTH) it.take(MAX_SEEN_LENGTH - 1) + "…" else it }
+        failures[source] = Failure(reason, shown)
     }
 
     /** Returns an output only for the selected source; background readings never reset its silence. */
@@ -79,5 +97,10 @@ class PhoneGlucoseSources(
         if (source == selected) return null
         selected = source
         return repositories.getValue(source).latestForSync()
+    }
+
+    companion object {
+        const val MAX_SEEN_ENTRIES = 8
+        const val MAX_SEEN_LENGTH = 48
     }
 }

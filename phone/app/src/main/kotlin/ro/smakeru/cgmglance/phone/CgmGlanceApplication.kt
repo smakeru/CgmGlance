@@ -85,6 +85,8 @@ class CgmGlanceApplication : Application() {
 
         // A reboot into a broken state must still report silence, unless there is no sensor.
         armWatchdogForSelection()
+        // A repair interrupted between its two steps would leave the listener switched off.
+        LinxNotificationListenerService.ensureEnabled(this)
         LinxProviderBus.sink = LinxSink()
         DexcomProviderBus.sink = DexcomSink()
         OttaiProviderBus.sink = OttaiSink()
@@ -178,7 +180,10 @@ class CgmGlanceApplication : Application() {
             usedFallback: Boolean,
         ) = acceptReading(GlucoseSource.LINX, reading, usedFallback)
 
-        override fun onParseFailure(reason: LinxParseFailure) = sources.recordFailure(GlucoseSource.LINX, reason.name)
+        override fun onParseFailure(
+            reason: LinxParseFailure,
+            seen: List<String>,
+        ) = sources.recordFailure(GlucoseSource.LINX, reason.name, seen)
     }
 
     private inner class DexcomSink : DexcomReadingSink {
@@ -188,8 +193,10 @@ class CgmGlanceApplication : Application() {
             usedFallback: Boolean,
         ) = acceptReading(GlucoseSource.DEXCOM_ONE_PLUS, reading, usedFallback)
 
-        override fun onParseFailure(reason: DexcomParseFailure) =
-            sources.recordFailure(GlucoseSource.DEXCOM_ONE_PLUS, reason.name)
+        override fun onParseFailure(
+            reason: DexcomParseFailure,
+            seen: List<String>,
+        ) = sources.recordFailure(GlucoseSource.DEXCOM_ONE_PLUS, reason.name, seen)
     }
 
     private inner class OttaiSink : OttaiReadingSink {
@@ -199,7 +206,10 @@ class CgmGlanceApplication : Application() {
             usedFallback: Boolean,
         ) = acceptReading(GlucoseSource.OTTAI, reading, usedFallback)
 
-        override fun onParseFailure(reason: OttaiParseFailure) = sources.recordFailure(GlucoseSource.OTTAI, reason.name)
+        override fun onParseFailure(
+            reason: OttaiParseFailure,
+            seen: List<String>,
+        ) = sources.recordFailure(GlucoseSource.OTTAI, reason.name, seen)
     }
 
     private companion object {

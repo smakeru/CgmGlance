@@ -6,6 +6,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.util.Log
+import ro.smakeru.cgmglance.provider.linx.LinxNotificationListenerService
 
 /**
  * Notices when readings stop arriving.
@@ -81,7 +82,15 @@ class SilenceWatchdogReceiver : BroadcastReceiver() {
         Log.i(TAG, "watchdog fired, health=${status.health}")
 
         when (status.health) {
-            PhoneHealth.NO_PERMISSION, PhoneHealth.NOT_RECEIVING -> {
+            PhoneHealth.NO_PERMISSION -> {
+                application.notifier.showProblem(status.health)
+            }
+
+            // Access is granted and a sensor is selected, yet nothing arrives. Android sometimes
+            // drops a listener without telling it, so try a rebind; if that was the cause, the
+            // replay on reconnect delivers a reading and clears this warning by itself.
+            PhoneHealth.NOT_RECEIVING -> {
+                repairListener(application)
                 application.notifier.showProblem(status.health)
             }
 
@@ -95,7 +104,34 @@ class SilenceWatchdogReceiver : BroadcastReceiver() {
         if (status.health != PhoneHealth.SENSOR_OFF) SilenceWatchdog(context).arm()
     }
 
+    private fun repairListener(application: CgmGlanceApplication) {
+        val now = System.currentTimeMillis()
+        if (!ListenerRepairPolicy.isDue(now, application.preferences.loadLastListenerRepairMillis())) return
+        application.preferences.saveLastListenerRepairMillis(now)
+        Log.w(TAG, "silent with access granted, forcing a listener rebind")
+        LinxNotificationListenerService.forceRebind(application)
+    }
+
     private companion object {
         const val TAG = "CgmGlance/Watchdog"
     }
+}
+
+/**
+ * How often a silent listener may be forced to rebind.
+ *
+ * Silence usually has an ordinary cause — a sensor warming up, the vendor app closed — and a
+ * rebind cannot fix those, so it is not worth repeating at every alarm.
+ */
+object ListenerRepairPolicy {
+    const val MIN_INTERVAL_MILLIS: Long = 30 * 60_000L
+
+    /** A last attempt in the future means the clock was changed; do not wait on it. */
+    fun isDue(
+        nowMillis: Long,
+        lastAttemptMillis: Long?,
+    ): Boolean =
+        lastAttemptMillis == null ||
+            lastAttemptMillis > nowMillis ||
+            nowMillis - lastAttemptMillis >= MIN_INTERVAL_MILLIS
 }

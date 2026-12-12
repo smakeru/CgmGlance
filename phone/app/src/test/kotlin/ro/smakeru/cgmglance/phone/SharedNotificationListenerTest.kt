@@ -52,7 +52,10 @@ class SharedNotificationListenerTest {
                     readings += GlucoseSource.LINX to reading
                 }
 
-                override fun onParseFailure(reason: LinxParseFailure) {
+                override fun onParseFailure(
+                    reason: LinxParseFailure,
+                    seen: List<String>,
+                ) {
                     failures += GlucoseSource.LINX
                 }
             }
@@ -66,7 +69,10 @@ class SharedNotificationListenerTest {
                     readings += GlucoseSource.DEXCOM_ONE_PLUS to reading
                 }
 
-                override fun onParseFailure(reason: DexcomParseFailure) {
+                override fun onParseFailure(
+                    reason: DexcomParseFailure,
+                    seen: List<String>,
+                ) {
                     failures += GlucoseSource.DEXCOM_ONE_PLUS
                 }
             }
@@ -80,7 +86,10 @@ class SharedNotificationListenerTest {
                     readings += GlucoseSource.OTTAI to reading
                 }
 
-                override fun onParseFailure(reason: OttaiParseFailure) {
+                override fun onParseFailure(
+                    reason: OttaiParseFailure,
+                    seen: List<String>,
+                ) {
                     failures += GlucoseSource.OTTAI
                 }
             }

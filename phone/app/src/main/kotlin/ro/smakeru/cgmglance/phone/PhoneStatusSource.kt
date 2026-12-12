@@ -40,6 +40,7 @@ class PhoneStatusSource(
             healthExport = healthExporter.status(),
             source = selected.source,
             parseFailure = selected.parseFailure,
+            parseFailureSeen = selected.parseFailureSeen,
         )
     }
 

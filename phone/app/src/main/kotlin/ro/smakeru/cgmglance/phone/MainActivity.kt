@@ -286,6 +286,15 @@ private fun StatusScreen(
             )
             status.parseFailure?.let { reason ->
                 DetailRow(stringResource(R.string.detail_parse_failure), reason)
+                // What the notification actually showed: enough to see a changed vendor layout.
+                status.parseFailureSeen.forEach { seen ->
+                    Text(
+                        text = seen,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(start = 12.dp, bottom = 2.dp),
+                    )
+                }
             }
             DetailRow(stringResource(R.string.detail_last_reading), describeReading(status))
             DetailRow(stringResource(R.string.detail_sent), describeLastSent(status))
