@@ -58,6 +58,7 @@
 
     <string name="settings_title">Paramètres</string>
     <string name="settings_source_title">Source pour la montre et Health Connect</string>
+    <string name="settings_range_title">Plage cible</string>
     <string name="settings_source_data_note">Glycémie uniquement · tendance calculée par CGM Glance</string>
     <string name="settings_source_none_note">Entre deux capteurs · aucune lecture, aucun avertissement</string>
     <string name="source_none">Aucun capteur</string>

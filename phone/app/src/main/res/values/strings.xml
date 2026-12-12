@@ -59,6 +59,7 @@
     <!-- Settings -->
     <string name="settings_title">Settings</string>
     <string name="settings_source_title">Source for watch and Health Connect</string>
+    <string name="settings_range_title">Target range</string>
     <string name="settings_source_data_note">Glucose only · trend calculated by CGM Glance</string>
     <string name="settings_source_none_note">Between sensors · nothing is read, no warnings</string>
     <string name="source_none">No sensor</string>

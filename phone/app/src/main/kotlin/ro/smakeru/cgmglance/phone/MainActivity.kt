@@ -80,7 +80,7 @@ class MainActivity : ComponentActivity() {
         val app = application as CgmGlanceApplication
 
         setContent {
-            MaterialTheme {
+            CgmGlanceTheme {
                 // Two screens and no back stack worth preserving, so a boolean beats pulling in
                 // a navigation library and its graph. Saveable, because choosing a language
                 // recreates the activity and should land back on the settings screen.

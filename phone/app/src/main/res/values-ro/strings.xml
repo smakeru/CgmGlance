@@ -59,6 +59,7 @@
 
     <string name="settings_title">Setări</string>
     <string name="settings_source_title">Sursa pentru ceas și Health Connect</string>
+    <string name="settings_range_title">Interval țintă</string>
     <string name="settings_source_data_note">Preluăm doar glicemia · trend calculat de CGM Glance</string>
     <string name="settings_source_none_note">Între senzori · nu se citește nimic, fără avertizări</string>
     <string name="source_none">Fără senzor</string>

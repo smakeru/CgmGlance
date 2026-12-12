@@ -53,7 +53,7 @@ class GlucoseWidgetConfigureActivity : ComponentActivity() {
         }
         val initialSource = GlucoseWidgetProvider.loadSource(this, id)?.name ?: ""
         setContent {
-            MaterialTheme {
+            CgmGlanceTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     var selected by rememberSaveable { mutableStateOf(initialSource) }
                     var saveFailed by rememberSaveable { mutableStateOf(false) }

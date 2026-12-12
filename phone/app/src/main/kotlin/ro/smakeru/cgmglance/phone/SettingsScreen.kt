@@ -143,6 +143,8 @@ fun SettingsScreen(
         }
         Spacer(Modifier.height(24.dp))
 
+        Text(stringResource(R.string.settings_range_title), style = MaterialTheme.typography.titleMedium)
+        Spacer(Modifier.height(8.dp))
         NumberField(stringResource(R.string.field_urgent_low), urgentLow) { urgentLow = it }
         NumberField(stringResource(R.string.field_low), low) { low = it }
         NumberField(stringResource(R.string.field_high), high) { high = it }
