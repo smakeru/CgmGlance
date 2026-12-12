@@ -1,0 +1,6 @@
+<en-US>
+Automatic notification listener recovery when readings stop arriving. More detailed diagnostics for notifications that cannot be read. Refreshed settings with consistent teal colours and a target range heading.
+</en-US>
+<ro>
+Reconectare automată a citirii notificărilor când valorile nu mai sosesc. Diagnostic mai detaliat pentru notificările care nu pot fi citite. Setări cu nuanțe verzi unitare și titlu pentru intervalul țintă.
+</ro>
