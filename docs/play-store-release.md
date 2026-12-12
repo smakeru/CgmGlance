@@ -63,7 +63,7 @@ python scripts/publish_play.py --bump none --target both --upload alpha
   - Pista de testare internă în API: `internal`
   - Pista de testare închisă în API: `alpha`
   - Pista de producție în API: `production`
-  - Testare internă și producție: `versionCode = 21` (`versionName = "1.6.2"`), trimisă pe 2026-12-11 (opțiunea „Fără senzor”, diagnostic Ottai ascuns implicit); `alpha` a rămas pe `15`.
+  - Testare internă și producție: `versionCode = 25` (`versionName = "1.6.6"`), trimisă pe 2026-12-12 (auto-reparare listener, diagnostic notificări refuzate, temă verde unitară). Note: `docs/release-notes/phone-1.6.6.txt`. Fără butonul/codul temporar de test și fără donații; `alpha` a rămas pe `15`. Starea examinării se verifică în Play Console.
   - `--bump` crește de acum automat și ultima cifră din `versionName`; un salt se face cu `--version-name`.
 - **Ceas Wear OS (`:wear:app` în `wear/app/build.gradle.kts`)**:
   - Are offset de `1_000_000` față de telefon pentru a nu se ciocni niciodată codurile de versiune.
