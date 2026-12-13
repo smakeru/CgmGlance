@@ -120,6 +120,14 @@ dar cu `versionName` crescut (Ottai e un senzor nou) și cu note de versiune tri
 (`docs/release-notes/phone-1.6.2.txt`, `docs/release-notes/wear-1.3.txt`). Site-ul descrie opțiunea
 „Fără senzor” și are capturi de telefon regenerate din interfața curentă.
 
+**2026-12-13 — fișa din magazin, completă.** Cât timp `1.6.6 (25)` era în examinare, fișa a fost
+înlocuită prin API (o singură editare, validată înainte de commit): descrierea `en-US`/`ro` menționează
+și modul „Fără senzor”, starea cu reconectarea automată și intervalul țintă; capturi de telefon noi
+(tema verde, Ottai selectat, `1.6.6`) în ambele limbi; trei capturi de ceas în ambele limbi; grafic
+recomandat nou, separat pe `en-US` și `ro`, cu LinX, Dexcom ONE+ și Ottai. Bannerul 600×293 pus
+greșit printre capturile de telefon a fost scos. Capturile trebuie să fie PNG 24 de biți fără alfa
+(sau JPEG); randările Robolectric ies ARGB și se convertesc înainte de upload.
+
 ```powershell
 # Promovează în producție doar telefonul deja testat pe internal:
 python scripts/publish_play.py --bump none --target phone --upload production
@@ -142,7 +150,7 @@ Ce am învățat la prima lansare:
 - **Protecția automată** (*Protecție asigurată de Play*) are activă bifa pentru programul de
   instalare: un APK semnat de Play, dar instalat prin ADB sau din GitHub, poate redirecționa
   utilizatorul către Magazin Play la deschidere. Certificatul corect nu scutește de această verificare.
-- **Fișa din magazin** există în `en-US` (cu imagini) și `ro` (doar text).
+- **Fișa din magazin** există în `en-US` și `ro`, ambele cu imagini proprii (din 2026-12-13).
 - **Rapoartele de instalări** apar în bucket-ul `pubsite_prod_7918042599438566714` cu câteva zile
   întârziere; metricile de crash/ANR din Play Developer Reporting API sunt goale la volum mic.
 
