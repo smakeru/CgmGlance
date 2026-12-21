@@ -298,6 +298,26 @@
   }
 
   /* guide */
+  .guide-intro {
+    display: grid; align-items: center; gap: clamp(20px, 4vw, 48px);
+    margin-bottom: clamp(28px, 4vw, 48px);
+  }
+  .guide-intro .section-head { margin: 0; }
+  .guide-intro .video-link { font-weight: 600; justify-self: start; text-underline-offset: 0.2em; }
+  .guide-video {
+    position: relative; width: 100%; aspect-ratio: 16 / 9; min-width: 0; overflow: hidden;
+    border-radius: 16px; background: var(--screen); box-shadow: var(--shadow);
+  }
+  .guide-video:focus-within { outline: 3px solid var(--accent); outline-offset: 4px; }
+  .guide-video iframe, .guide-video a, .guide-video img { display: block; width: 100%; height: 100%; border: 0; }
+  .guide-video:has(iframe) { min-height: 200px; }
+  .guide-video time {
+    position: absolute; right: 3%; bottom: 5%; display: flex; align-items: center; gap: 7px;
+    padding: 0.5em 0.85em; border-radius: 99px; font: 700 clamp(0.85rem, 1.4vw, 1.1rem)/1 var(--mono);
+    color: #042e28; background: #6bffbd; box-shadow: 0 3px 20px #0006;
+  }
+  .guide-video .play-icon { width: 1.2em; height: 1.2em; }
+  .guide-video a:is(:hover, :focus-visible) time { background: white; }
   .guide { display: grid; gap: 20px; max-width: 52rem; }
   .tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border-bottom: 1px solid var(--line); }
   .tabs button {
@@ -384,6 +404,7 @@
   }
   @media (min-width: 900px) {
     .hero-grid { grid-template-columns: 1.15fr 0.85fr; }
+    .guide-intro { grid-template-columns: 0.85fr 1.15fr; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -561,8 +582,11 @@
         </li>
         <li>
           <h3><span lang="ro">Adaugă ceasul Wear OS</span><span lang="en">Add your Wear OS watch</span></h3>
-          <p lang="ro">Opțional. Din aceeași pagină Google Play, apasă săgeata de lângă <em>Instalează</em> și bifează ceasul, sau instalează direct din Magazin Play de pe ceas. Pașii sunt în ghidul de mai jos.</p>
-          <p lang="en">Optional. On the same Google Play page, tap the arrow next to <em>Install</em> and check your watch, or install straight from the Play Store on the watch. The guide below has the steps.</p>
+          <p lang="ro">Opțional. Din aceeași pagină Google Play, apasă săgeata de lângă <em>Instalează</em> și bifează ceasul, sau instalează direct din Magazin Play de pe ceas.</p>
+          <p lang="en">Optional. On the same Google Play page, tap the arrow next to <em>Install</em> and check your watch, or install straight from the Play Store on the watch.</p>
+          <div class="actions">
+            <a class="btn btn-quiet" href="#guide"><span lang="ro">Vezi tutorialul video · 2:33</span><span lang="en">Watch the setup video · 2:33</span></a>
+          </div>
         </li>
       </ol>
       <p class="keep" lang="ro"><strong>Ai testat-o înainte de lansare?</strong> Nu trebuie să faci nimic: păstrezi aplicația și primești actualizările ca până acum. Mulțumesc pentru ajutor.</p>
@@ -648,12 +672,23 @@
 
   <section class="band section" id="guide">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow"><span lang="ro">Ghid de configurare</span><span lang="en">Setup guide</span></p>
-        <h2 lang="ro">Ceas și widget, pas cu pas</h2>
-        <h2 lang="en">Watch and widget, step by step</h2>
-        <p lang="ro">Alege un pas sau parcurge tot traseul. Durează câteva minute.</p>
-        <p lang="en">Pick a step or follow the whole walkthrough. It takes a few minutes.</p>
+      <div class="guide-intro">
+        <div class="section-head">
+          <p class="eyebrow"><span lang="ro">Ghid de configurare</span><span lang="en">Setup guide</span></p>
+          <h2 lang="ro">Ceas și widget, pas cu pas</h2>
+          <h2 lang="en">Watch and widget, step by step</h2>
+          <p lang="ro">Vezi cum afișezi glicemia pe cadran, pe un card Wear OS sau într-un widget Android. Urmărește tutorialul în engleză cu subtitrări în română sau alege un pas de mai jos.</p>
+          <p lang="en">See how to add glucose to your watch face, a Wear OS tile or an Android widget. Watch the video with English or Romanian captions, or pick a step below.</p>
+          <a class="video-link" href="https://www.youtube.com/watch?v=b-6eQpmskPA" target="_blank" rel="noopener">
+            <span lang="ro">Deschide pe YouTube ↗</span><span lang="en">Open on YouTube ↗</span>
+          </a>
+        </div>
+        <div class="guide-video" id="guideVideo">
+          <a href="https://www.youtube.com/watch?v=b-6eQpmskPA" target="_blank" rel="noopener" aria-label="Redă tutorialul pe YouTube, 2 minute și 33 de secunde">
+            <img src="assets/setup-guide.webp" width="1280" height="720" loading="lazy" alt="">
+            <time datetime="PT2M33S"><svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3.5v17L21 12z"/></svg>2:33</time>
+          </a>
+        </div>
       </div>
 
       <div class="guide" id="guideBox">
@@ -892,6 +927,10 @@
     document.documentElement.lang = en ? 'en' : 'ro';
     document.getElementById('btn-en').setAttribute('aria-pressed', String(en));
     document.getElementById('btn-ro').setAttribute('aria-pressed', String(!en));
+    var poster = document.querySelector('#guideVideo a');
+    if (poster) poster.setAttribute('aria-label', en
+      ? 'Play the setup video on YouTube, 2 minutes 33 seconds'
+      : 'Redă tutorialul pe YouTube, 2 minute și 33 de secunde');
   }
   function chooseLang(lang) {
     setLang(lang);
@@ -930,6 +969,23 @@
       set('[data-t]', '00:0' + secs);
     }, 1000);
   })();
+
+  // Only contact YouTube after the visitor chooses to play the video.
+  document.querySelector('#guideVideo a').addEventListener('click', function (e) {
+    if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || location.protocol === 'file:') return;
+    var lang = document.documentElement.lang;
+    var videoId = new URL(this.href).searchParams.get('v');
+    var player = document.createElement('iframe');
+    player.title = lang === 'ro' ? 'CGM Glance – Ghid de configurare' : 'CGM Glance setup guide';
+    player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    player.allowFullscreen = true;
+    player.referrerPolicy = 'strict-origin-when-cross-origin';
+    player.src = 'https://www.youtube-nocookie.com/embed/' + videoId +
+      '?autoplay=1&playsinline=1&rel=0&hl=' + lang + '&cc_lang_pref=' + lang + '&cc_load_policy=1';
+    e.preventDefault();
+    this.replaceWith(player);
+    player.focus({ preventScroll: true });
+  });
 
   // Setup guide: tabs, back/continue, horizontal swipe
   (function () {
